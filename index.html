@@ -2088,7 +2088,9 @@ async function loadBlockedSlots() {
         }
     } catch (e) {
         console.error("Error cargando bloqueos:", e);
-    async function addBlockedSlot() {
+        }
+}
+ async function addBlockedSlot() {
     const fecha = document.getElementById("block-date")?.value;
     const hora = document.getElementById("block-time")?.value || "";
     const motivo = document.getElementById("block-reason")?.value?.trim() || "";
@@ -2157,8 +2159,7 @@ function renderBlockedSlotsList() {
         </div>
     `).join("");
 }
-    }
-}
+
 window.blockedSlots = window.blockedSlots || [];
 var blockedSlots = window.blockedSlots;
         function renderTimeSlots() {
