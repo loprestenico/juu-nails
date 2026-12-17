@@ -2088,6 +2088,75 @@ async function loadBlockedSlots() {
         }
     } catch (e) {
         console.error("Error cargando bloqueos:", e);
+    async function addBlockedSlot() {
+    const fecha = document.getElementById("block-date")?.value;
+    const hora = document.getElementById("block-time")?.value || "";
+    const motivo = document.getElementById("block-reason")?.value?.trim() || "";
+
+    if (!fecha) {
+        alert("Elige una fecha para bloquear.");
+        return;
+    }
+
+    if (typeof supabaseClient === "undefined") {
+        alert("No se encontró la conexión con Supabase.");
+        return;
+    }
+
+    const id = `${fecha}_${hora || "todo"}_${Date.now()}`;
+    const { error } = await supabaseClient
+        .from("blocked_slots")
+        .insert([{ id, fecha, hora, motivo }]);
+
+    if (error) {
+        console.error("Error al bloquear:", error);
+        alert("No se pudo guardar el bloqueo: " + error.message);
+        return;
+    }
+
+    const reasonInput = document.getElementById("block-reason");
+    if (reasonInput) reasonInput.value = "";
+    await loadBlockedSlots();
+}
+
+async function deleteBlockedSlot(id) {
+    if (typeof supabaseClient === "undefined") return;
+    const { error } = await supabaseClient
+        .from("blocked_slots")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        console.error("Error al eliminar bloqueo:", error);
+        alert("No se pudo eliminar el bloqueo.");
+        return;
+    }
+    await loadBlockedSlots();
+}
+
+function renderBlockedSlotsList() {
+    const list = document.getElementById("blocked-slots-list");
+    if (!list) return;
+
+    const items = Array.isArray(window.blockedSlots) ? window.blockedSlots : [];
+    if (items.length === 0) {
+        list.innerHTML = `<p class="text-xs text-charcoal-800/60">No hay días ni horarios bloqueados.</p>`;
+        return;
+    }
+
+    list.innerHTML = items.map(b => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cream-50 border border-cream-200 text-xs">
+            <div>
+                <span class="font-medium text-charcoal-900">${b.fecha}</span>
+                <span class="text-charcoal-800/70"> · ${b.hora ? b.hora : "Todo el día"}</span>
+                ${b.motivo ? `<span class="text-charcoal-800/60"> (${b.motivo})</span>` : ""}
+            </div>
+            <button type="button" onclick="deleteBlockedSlot('${b.id}')" class="text-blush-600 hover:underline font-medium">
+                Quitar
+            </button>
+        </div>
+    `).join("");
+}
     }
 }
 window.blockedSlots = window.blockedSlots || [];
