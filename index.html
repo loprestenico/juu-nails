@@ -2162,6 +2162,14 @@ function renderBlockedSlotsList() {
 
 window.blockedSlots = window.blockedSlots || [];
 var blockedSlots = window.blockedSlots;
+
+function selectTime(hora) {
+    if (!window.state) window.state = {};
+    state.time = hora;
+    if (typeof renderTimeSlots === "function") renderTimeSlots();
+}
+window.selectTime = selectTime;
+
         function renderTimeSlots() {
     const container = document.getElementById("time-slots-container");
     if (!container) return;
