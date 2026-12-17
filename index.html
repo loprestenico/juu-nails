@@ -492,6 +492,34 @@
                     </p>
                 </div>
 
+<!-- Panel para bloquear o cancelar días y horarios -->
+<div class="mt-6 bg-white rounded-2xl border border-cream-200 p-4 sm:p-5 space-y-4">
+    <div>
+        <h3 class="font-serif text-lg font-medium text-charcoal-900">Bloquear días y horarios</h3>
+        <p class="text-xs text-charcoal-800/65">Cancela un día completo o un horario puntual para que no figure disponible.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <input type="date" id="block-date" class="w-full px-3 py-2 rounded-xl border border-cream-300 bg-cream-50/50 text-xs sm:text-sm focus:outline-none focus:border-blush-500">
+        <select id="block-time" class="w-full px-3 py-2 rounded-xl border border-cream-300 bg-cream-50/50 text-xs sm:text-sm focus:outline-none focus:border-blush-500">
+            <option value="">Todo el día</option>
+            <option value="10:30">10:30</option>
+            <option value="14:30">14:30</option>
+            <option value="16:30">16:30</option>
+            <option value="18:30">18:30</option>
+            <option value="20:30">20:30</option>
+        </select>
+        <input type="text" id="block-reason" placeholder="Motivo opcional" class="w-full px-3 py-2 rounded-xl border border-cream-300 bg-cream-50/50 text-xs sm:text-sm focus:outline-none focus:border-blush-500">
+    </div>
+
+    <button type="button" onclick="addBlockedSlot()" class="px-4 py-2 rounded-full bg-charcoal-900 hover:bg-blush-500 text-cream-50 text-xs font-medium transition-colors">
+        Bloquear / Cancelar
+    </button>
+
+    <div id="blocked-slots-list" class="space-y-2 pt-2 border-t border-cream-100">
+        <!-- Lista de bloqueos activos -->
+    </div>
+</div>
                 <div class="flex flex-wrap items-center gap-2.5">
                     <button type="button" onclick="openManualBookingModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-charcoal-900 hover:bg-blush-500 text-cream-50 text-xs font-medium transition-colors shadow-sm">
                         <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
@@ -904,6 +932,7 @@
             await Promise.all([
                 loadPersistedGallery(),
                 loadPersistedReviews(),
+                loadBlockedSlots(),
                 loadPersistedBookings()
             ]);
             await loadReservedSlotsForDate(state.date);
@@ -2047,9 +2076,10 @@
         }
 
         function renderTimeSlots() {
-            const container = document.getElementById("time-slots-container");
-            container.innerHTML = HORARIOS_DISPONIBLES.map(hora => {
-                const isConfirmed = isSlotConfirmedForSelectedDate(hora);
+    const container = document.getElementById("time-slots-container");
+    container.innerHTML = HORARIOS_DISPONIBLES.map(hora => {
+        if (isSlotBlocked(state.date, hora)) return "";
+        const isConfirmed = isSlotConfirmedForSelectedDate(hora);
                 if (isConfirmed && state.time === hora) {
                     state.time = "";
                 }
@@ -2962,6 +2992,7 @@
 
             lucide.createIcons();
         }
+        
     </script>
 </body>
 </html>
