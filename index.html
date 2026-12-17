@@ -1254,7 +1254,7 @@
                 }
             }
 
-            const fixedReviews = getNormalizedFixedReviews();
+            const fixedReviews = [];
             const fixedIds = new Set(fixedReviews.map(r => r.id));
             const uniqueSaved = savedReviews
                 .filter(r => r && !fixedIds.has(r.id))
@@ -2074,6 +2074,22 @@
                 t => t.fecha === state.date && t.hora === hora && t.estado === "confirmado"
             );
         }
+async function loadBlockedSlots() {
+    try {
+        if (typeof supabaseClient === "undefined") return;
+        const { data, error } = await supabaseClient
+            .from("blocked_slots")
+            .select("*");
+        if (!error && Array.isArray(data)) {
+            window.blockedSlots = data;
+            blockedSlots = data;
+            if (typeof renderTimeSlots === "function") renderTimeSlots();
+            if (typeof renderBlockedSlotsList === "function") renderBlockedSlotsList();
+        }
+    } catch (e) {
+        console.error("Error cargando bloqueos:", e);
+    }
+}
 window.blockedSlots = window.blockedSlots || [];
 var blockedSlots = window.blockedSlots;
         function renderTimeSlots() {
