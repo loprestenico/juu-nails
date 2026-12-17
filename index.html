@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juu Nails | Estudio de Manicura & Nail Art</title>
+
+    <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Supabase JS v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Configuración de paleta editorial minimalista -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF9',
+                            100: '#F9F4F0',
+                            200: '#F2E8E0',
+                            300: '#E6D5C8',
+                        },
+                        blush: {
+                            50: '#FCF6F6',
+                            100: '#F7E9E8',
+                            200: '#EDD1CF',
+                            300: '#DFB1AE',
+                            400: '#C98A86',
+                            500: '#B06C68',
+                        },
+                        champagne: {
+                            400: '#D4B483',
+                            500: '#C19A6B',
+                            600: '#A67F52',
+                        },
+                        charcoal: {
+                            800: '#2D2926',
+                            900: '#1E1B19',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 35px -10px rgba(45, 41, 38, 0.06)',
+                        'glow': '0 12px 28px -5px rgba(201, 138, 134, 0.28)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF9;
+            color: #2D2926;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(253, 251, 249, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush-200 selection:text-charcoal-900">
+
+    <!-- ==================== ENCABEZADO ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-cream-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo Juu Nails -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-blush-300 to-champagne-400 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-semibold tracking-tight text-charcoal-900 block leading-none">Juu Nails</span>
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-champagne-600 font-medium block mt-0.5">Nail Art Studio</span>
+                    </div>
+                </a>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#servicios" class="text-sm font-medium text-charcoal-800/80 hover:text-blush-500 transition-colors">Servicios</a>
+                    <a href="#trabajos" class="text-sm font-medium text-charcoal-800/80 hover:text-blush-500 transition-colors">Trabajos</a>
+                    <a href="#reservar" class="text-sm font-medium text-charcoal-800/80 hover:text-blush-500 transition-colors">Agendar Turno</a>
+                    <a href="https://www.instagram.com/juu_nailss___/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-blush-500 hover:text-charcoal-900 transition-colors">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                        <span>@juu_nailss___</span>
+                    </a>
+                </nav>
+
+                <!-- Botón Principal + Menú Móvil -->
+                <div class="flex items-center gap-2.5">
+                    <a href="#reservar" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-charcoal-900 text-cream-50 text-xs sm:text-sm font-medium hover:bg-blush-500 transition-all duration-300 shadow-sm hover:shadow-glow">
+                        <span>Reservar</span>
+                        <span id="nav-selected-badge" class="hidden px-1.5 py-0.2 bg-blush-400 text-white rounded-full text-[11px]">0</span>
+                    </a>
+
+                    <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-charcoal-800 hover:bg-cream-200/70" aria-label="Abrir menú">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-cream-200 px-6 pt-2 pb-5 space-y-2.5 shadow-lg">
+            <a href="#servicios" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-charcoal-800 hover:text-blush-500">Servicios</a>
+            <a href="#trabajos" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-charcoal-800 hover:text-blush-500">Trabajos Realizados</a>
+            <a href="#reservar" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-blush-500 font-semibold">Agendar Turno</a>
+            <a href="https://www.instagram.com/juu_nailss___/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 py-2 text-sm font-medium text-charcoal-800/80 hover:text-blush-500">
+                <i data-lucide="instagram" class="w-4 h-4 text-blush-500"></i>
+                <span>Instagram: @juu_nailss___</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== PORTADA / HERO ==================== -->
+    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <div class="absolute top-12 -left-24 w-80 h-80 bg-blush-200/40 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-cream-200/70 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+                <!-- Columna Izquierda: Presentación -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush-100/80 border border-blush-200 text-blush-500 text-xs font-medium tracking-wider uppercase">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Juu Nails Studio</span>
+                        </span>
+                        <a href="https://www.instagram.com/juu_nailss___/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-cream-300 text-charcoal-800 hover:border-blush-400 hover:text-blush-500 text-xs font-medium transition-colors">
+                            <i data-lucide="instagram" class="w-3.5 h-3.5 text-blush-500"></i>
+                            <span>@juu_nailss___</span>
+                        </a>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-6xl font-medium text-charcoal-900 leading-[1.1] tracking-tight">
+                        Manos delicadas y diseños hechos <span class="italic text-blush-500 font-normal">a tu medida.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-charcoal-800/75 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        Especialistas en <strong>Soft Gel, Semipermanente, Kapping y Esculpidas</strong>. Cada diseño cuenta con presupuesto personalizado y el turno se agenda únicamente con una <strong class="font-semibold text-charcoal-900">seña de $5.000</strong>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#reservar" class="w-full sm:w-auto px-8 py-4 rounded-full bg-charcoal-900 text-cream-50 font-medium text-sm hover:bg-blush-500 transition-all duration-300 shadow-soft hover:shadow-glow flex items-center justify-center gap-2">
+                            <span>Agendar mi Turno</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#trabajos" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white border border-cream-300 text-charcoal-900 font-medium text-sm hover:border-blush-400 hover:bg-blush-50 transition-all duration-300 flex items-center justify-center gap-2">
+                            <i data-lucide="image" class="w-4 h-4 text-blush-500"></i>
+                            <span>Ver Trabajos</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Marco Principal (Sin foto de stock; muestra la primera foto que subas) -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-sm">
+                        <div class="rounded-t-[10rem] rounded-b-[2.5rem] overflow-hidden shadow-xl border-8 border-white aspect-[4/5] bg-gradient-to-b from-blush-100/80 to-cream-200/90 flex flex-col items-center justify-center text-center p-6">
+                            <img
+                                id="hero-featured-img"
+                                src=""
+                                alt="Trabajo destacado Juu Nails"
+                                class="hidden w-full h-full object-cover"
+                            >
+                            <div id="hero-placeholder" class="space-y-3">
+                                <div class="w-14 h-14 rounded-full bg-white/85 mx-auto flex items-center justify-center text-blush-500 shadow-sm">
+                                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                                </div>
+                                <p class="font-serif text-3xl text-charcoal-900 italic">Juu Nails</p>
+                                <p class="text-xs text-charcoal-800/65 max-w-[210px] mx-auto leading-relaxed">
+                                    Soft Gel • Semipermanente • Kapping • Esculpidas
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl px-4 py-3 shadow-soft absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-blush-500"></i>
+                            <span class="text-xs font-medium text-charcoal-900">Turnos: 10:30 y de 14:30 a 20:30 hs</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICIOS (4 ÚNICOS, SIN PRECIOS) ==================== -->
+    <section id="servicios" class="py-16 sm:py-20 bg-cream-100/70 border-y border-cream-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs uppercase tracking-[0.25em] text-champagne-600 font-semibold">Qué realizamos</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal-900 mt-2">Nuestros Servicios</h2>
+                <p class="text-sm text-charcoal-800/70 mt-2.5 font-light leading-relaxed">
+                    Cada diseño tiene presupuesto personalizado según su complejidad. Selecciona el servicio que deseas para tu turno y recuérdalo: la reserva se confirma únicamente con una <strong class="font-medium text-charcoal-900">seña de $5.000</strong>.
+                </p>
+            </div>
+
+            <!-- Grid de 4 Servicios (Renderizado por JS, sin precios) -->
+            <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Se completa dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALERÍA DE TRABAJOS (PERSISTENTE + FIJACIÓN EN HTML) ==================== -->
+    <section id="trabajos" class="py-16 sm:py-24 bg-cream-50 transition-colors" ondragover="handleGalleryDragOver(event)" ondragleave="handleGalleryDragLeave(event)" ondrop="handleGalleryDrop(event)">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-champagne-600 font-semibold">Lookbook</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal-900 mt-1.5">Trabajos Realizados</h2>
+                    <p id="gallery-subtitle-client" class="text-sm text-charcoal-800/70 mt-2 max-w-xl font-light">
+                        Inspírate con nuestros diseños reales y elige el que más te guste como referencia para tu próximo turno.
+                    </p>
+                    <p id="gallery-subtitle-owner" class="hidden text-sm text-charcoal-800/70 mt-2 max-w-xl font-light">
+                        Sube o arrastra tus fotos aquí: quedan guardadas en tu navegador (IndexedDB). Usa <strong>Guardar HTML con cambios</strong> para fijarlas en el código.
+                    </p>
+                </div>
+
+                <!-- Botones Subir Fotos + Fijar en HTML (solo visibles en Modo Dueña) -->
+                <div id="owner-gallery-controls" class="hidden flex-wrap items-center gap-2.5">
+                    <input type="file" id="custom-photos-input" accept="image/*" multiple class="hidden" onchange="handleLocalPhotosUpload(event)">
+                    <button type="button" onclick="document.getElementById('custom-photos-input').click()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-charcoal-900 hover:bg-blush-500 text-cream-50 text-xs sm:text-sm font-medium transition-all shadow-sm">
+                        <i data-lucide="image-plus" class="w-4 h-4"></i>
+                        <span>+ Subir fotos de mis trabajos</span>
+                    </button>
+                    <button type="button" id="export-html-btn" onclick="exportFixedHtml()" title="Descarga una copia de esta página con tus fotos y reseñas guardadas dentro del código para publicarlas" class="hidden inline-flex items-center gap-2 px-4 py-3 rounded-full bg-white border border-cream-300 hover:border-blush-400 hover:bg-blush-50 text-charcoal-900 text-xs sm:text-sm font-medium transition-all shadow-sm">
+                        <i data-lucide="download" class="w-4 h-4 text-blush-500"></i>
+                        <span>Guardar HTML con cambios</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Estado vacío cuando aún no hay fotos guardadas -->
+            <div id="empty-gallery-state" class="rounded-3xl border-2 border-dashed border-cream-300 bg-white/75 p-10 sm:p-14 text-center max-w-2xl mx-auto transition-colors">
+                <div class="w-14 h-14 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="camera" class="w-6 h-6"></i>
+                </div>
+                <h3 id="empty-gallery-title" class="font-serif text-2xl font-medium text-charcoal-900">Próximamente nuevos diseños</h3>
+                <p id="empty-gallery-desc" class="text-sm text-charcoal-800/65 mt-2 max-w-md mx-auto font-light">
+                    Estamos preparando la galería con nuestros últimos trabajos. También puedes enviarnos tu diseño de inspiración por WhatsApp al agendar.
+                </p>
+                <button type="button" id="empty-gallery-upload-btn" onclick="document.getElementById('custom-photos-input').click()" class="hidden mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-charcoal-900 text-cream-50 text-xs sm:text-sm font-medium hover:bg-blush-500 transition-colors shadow-sm">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                    <span>+ Subir fotos de mis trabajos</span>
+                </button>
+            </div>
+
+            <!-- Grid de Fotos (Limpias, sin nombres ni títulos) -->
+            <div id="gallery-grid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Se completa dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+   <!-- ==================== SECCIÓN DE RESEÑAS ==================== -->
+    <section id="resenas-section" class="hidden py-10 sm:py-14 bg-cream-100/60 border-t border-cream-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.25em] text-champagne-600 font-semibold">Testimonios</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal-900 mt-1">Lo que dicen nuestras clientas</h2>
+                </div>
+                <button type="button" onclick="openPostBookingReview()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-cream-300 hover:border-blush-400 hover:bg-blush-50 text-charcoal-900 text-xs font-medium transition-colors shadow-sm">
+                    <i data-lucide="message-square-heart" class="w-3.5 h-3.5 text-blush-500"></i>
+                    <span>Escribir una reseña</span>
+                </button>
+            </div>
+            <div id="resenas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Se renderiza dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AGENDA DE TURNOS ==================== -->
+    <section id="reservar" class="py-16 sm:py-24 bg-gradient-to-b from-cream-100/80 to-blush-50/60 border-t border-cream-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-xs uppercase tracking-[0.25em] text-champagne-600 font-semibold">Agenda Directa</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal-900 mt-2">Agendar Turno</h2>
+                <p class="text-sm text-charcoal-800/70 mt-2 font-light">
+                    Elige el servicio, la fecha y el horario que prefieras. Te redirigiremos directo al WhatsApp de <strong>Juu Nails</strong> (<span class="font-medium">261 7712452</span>).
+                </p>
+            </div>
+
+            <div class="bg-white rounded-[2rem] shadow-soft border border-cream-200 p-6 sm:p-10 space-y-8">
+
+                <!-- PASO 1: Servicio + Diseño de Referencia -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="text-sm font-semibold text-charcoal-900 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-charcoal-900 text-white text-xs flex items-center justify-center">1</span>
+                            Selecciona tu servicio
+                        </label>
+                        <span id="booking-services-count" class="text-xs text-blush-500 font-medium">0 elegidos</span>
+                    </div>
+
+                    <div id="booking-services-pills" class="flex flex-wrap gap-2.5">
+                        <!-- Pills de los 4 servicios -->
+                    </div>
+
+                    <!-- Vista previa de foto de referencia elegida de la galería -->
+                    <div id="selected-reference-box" class="hidden mt-4 p-3.5 rounded-2xl bg-blush-50 border border-blush-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img id="ref-box-img" src="" alt="Diseño seleccionado" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-white shadow-sm">
+                            <div class="min-w-0">
+                                <span class="text-[10px] uppercase tracking-wider text-blush-500 font-semibold block">Referencia visual</span>
+                                <p class="text-sm font-medium text-charcoal-900 truncate">Diseño elegido de la galería</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="clearReferenceWork()" class="p-2 rounded-full hover:bg-blush-100 text-charcoal-800/60" title="Quitar diseño de referencia">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PASO 2: Fecha y Horarios Exactos SIEMPRE VISIBLES -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 pt-4 border-t border-cream-100">
+                    <div class="sm:col-span-5">
+                        <label for="booking-date" class="text-sm font-semibold text-charcoal-900 flex items-center gap-2 mb-3">
+                            <span class="w-6 h-6 rounded-full bg-charcoal-900 text-white text-xs flex items-center justify-center">2</span>
+                            Fecha del turno
+                        </label>
+                        <input type="date" id="booking-date" onchange="handleDateChange()" class="w-full px-4 py-3 rounded-xl border border-cream-300 bg-cream-50/50 text-sm text-charcoal-900 focus:outline-none focus:border-blush-500">
+                    </div>
+
+                    <div class="sm:col-span-7">
+                        <label class="text-sm font-semibold text-charcoal-900 flex items-center justify-between mb-3">
+                            <span>Horarios disponibles</span>
+                            <span class="text-[11px] font-normal text-charcoal-800/55">Turnos cada 2 hs</span>
+                        </label>
+                        <!-- Horarios exactos: 10:30, 14:30, 16:30, 18:30, 20:30 -->
+                        <div id="time-slots-container" class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                            <!-- Renderizado desde el inicio -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PASO 3: Nombre de la clienta y Notas -->
+                <div class="space-y-4 pt-4 border-t border-cream-100">
+                    <label for="client-name" class="text-sm font-semibold text-charcoal-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-charcoal-900 text-white text-xs flex items-center justify-center">3</span>
+                        Tus datos
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" id="client-name" placeholder="Tu nombre completo *" class="w-full px-4 py-3 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                        <input type="text" id="client-notes" placeholder="Notas opcionales (ej. retiro, largo, inspiración)" class="w-full px-4 py-3 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                    </div>
+                </div>
+
+                <!-- Aviso Destacado: Seña Obligatoria de $5.000 -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-blush-50 border border-blush-200 flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-full bg-blush-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-sm font-semibold text-charcoal-900">
+                            Importante: Seña de $5.000 para confirmar el turno
+                        </p>
+                        <p class="text-xs text-charcoal-800/80 leading-relaxed">
+                            Los turnos se agendan y confirman únicamente abonando una <strong>seña de $5.000</strong>. Al enviar tu solicitud por WhatsApp te enviamos los datos de transferencia para dejar tu horario reservado y cotizar tu diseño.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mensaje de validación -->
+                <div id="booking-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+
+                <!-- Botones de Acción: Copiar Comprobante + Agendar por WhatsApp -->
+                <div class="pt-4 border-t border-cream-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <button type="button" onclick="copyBookingSummary()" class="w-full sm:w-auto px-5 py-3.5 rounded-full bg-cream-100 hover:bg-cream-200 text-charcoal-800 font-medium text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="copy" class="w-4 h-4 text-champagne-600"></i>
+                        <span>Copiar resumen</span>
+                    </button>
+
+                    <button type="button" onclick="sendWhatsAppBooking()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-medium text-sm transition-all shadow-soft flex items-center justify-center gap-2.5">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Agendar turno por WhatsApp</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Tarjeta Post-Pedido Compacta para dejar una reseña -->
+            <div id="post-booking-review-card" class="hidden mt-5 bg-white rounded-2xl shadow-soft border border-blush-200 p-4 sm:p-6 space-y-3.5 fade-in">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-medium text-charcoal-900 leading-tight">Deja tu reseña (opcional)</h3>
+                            <p class="text-[11px] text-charcoal-800/65 font-light">Califica con estrellas, escribe un comentario o sube una foto.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="hidePostBookingReview()" class="p-1.5 rounded-full hover:bg-cream-100 text-charcoal-800/55" aria-label="Cerrar reseña">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Estrellas + Botón Foto en una sola fila -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div id="review-stars-picker" class="flex items-center gap-1"></div>
+
+                    <div class="flex items-center gap-2">
+                        <input type="file" id="review-photo-input" accept="image/*" class="hidden" onchange="handleReviewPhotoSelect(event)">
+                        <button type="button" onclick="document.getElementById('review-photo-input').click()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-100 hover:bg-blush-50 border border-cream-300 text-charcoal-800 text-xs font-medium transition-colors">
+                            <i data-lucide="camera" class="w-3.5 h-3.5 text-blush-500"></i>
+                            <span id="review-photo-btn-label">Agregar foto</span>
+                        </button>
+                        <div id="review-photo-preview-wrap" class="hidden relative">
+                            <img id="review-photo-preview" src="" alt="Vista previa" class="w-9 h-9 rounded-lg object-cover border border-blush-200">
+                            <button type="button" onclick="clearReviewPhoto()" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-charcoal-900 text-white flex items-center justify-center text-[10px]" title="Quitar foto">×</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input type="text" id="review-name" placeholder="Tu nombre (opcional)" class="w-full px-3.5 py-2 rounded-xl border border-cream-300 bg-cream-50/50 text-xs sm:text-sm focus:outline-none focus:border-blush-500">
+                    <input type="text" id="review-service" placeholder="Servicio (opcional)" class="w-full px-3.5 py-2 rounded-xl border border-cream-300 bg-cream-50/50 text-xs sm:text-sm focus:outline-none focus:border-blush-500">
+                </div>
+
+                <textarea id="review-text" rows="2" placeholder="Comentario opcional sobre tu turno o diseño..." class="w-full px-3.5 py-2 rounded-xl border border-cream-300 bg-cream-50/50 text-xs sm:text-sm focus:outline-none focus:border-blush-500 resize-none"></textarea>
+
+                <div id="review-error" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button type="button" onclick="hidePostBookingReview()" class="px-4 py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-charcoal-800 text-xs font-medium transition-colors">
+                        Cerrar
+                    </button>
+                    <button type="button" id="submit-review-btn" onclick="submitPostBookingReview()" class="px-5 py-2 rounded-full bg-charcoal-900 hover:bg-blush-500 text-cream-50 text-xs font-medium transition-colors shadow-sm flex items-center gap-1.5">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span>Publicar reseña</span>
+                    </button>
+                </div>
+            </div>
+
+    <!-- ==================== PANEL MODO DUEÑA (SOLO VISIBLE AL INICIAR SESIÓN) ==================== -->
+    <section id="owner-dashboard-section" class="hidden py-14 sm:py-20 bg-cream-100 border-t-2 border-blush-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+            <!-- Cabecera del Panel Dueña -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-soft">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blush-100 text-blush-500 text-[11px] font-semibold uppercase tracking-wider">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            <span>Modo Dueña Activo • juanavillalba</span>
+                        </div>
+                        <span id="owner-db-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream-100 text-charcoal-800/75 text-[11px] font-medium">
+                            Modo local (IndexedDB)
+                        </span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal-900">Agenda de Turnos por Día</h2>
+                    <p class="text-xs sm:text-sm text-charcoal-800/70 mt-1 font-light">
+                        Visualiza separados por día los turnos solicitados (pendientes de seña) y los reservados (confirmados).
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="openManualBookingModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-charcoal-900 hover:bg-blush-500 text-cream-50 text-xs font-medium transition-colors shadow-sm">
+                        <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                        <span>+ Turno manual</span>
+                    </button>
+                    <button type="button" onclick="openChangePasswordModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 text-charcoal-900 text-xs font-medium transition-colors">
+                        <i data-lucide="key-round" class="w-3.5 h-3.5 text-champagne-600"></i>
+                        <span>Cambiar contraseña</span>
+                    </button>
+                    <button type="button" onclick="logoutOwner()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-red-50 hover:bg-red-100 text-red-700 text-xs font-medium transition-colors">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span>Cerrar sesión</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resumen de Métricas -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-soft">
+                    <span class="text-[11px] uppercase tracking-wider text-charcoal-800/55 font-semibold block">Turnos Hoy</span>
+                    <p id="stat-today" class="font-serif text-3xl font-semibold text-charcoal-900 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-soft">
+                    <span class="text-[11px] uppercase tracking-wider text-amber-700 font-semibold block">Por confirmar (Seña)</span>
+                    <p id="stat-pending" class="font-serif text-3xl font-semibold text-amber-700 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-soft">
+                    <span class="text-[11px] uppercase tracking-wider text-emerald-700 font-semibold block">Reservados</span>
+                    <p id="stat-confirmed" class="font-serif text-3xl font-semibold text-emerald-700 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-soft">
+                    <span class="text-[11px] uppercase tracking-wider text-charcoal-800/55 font-semibold block">Total registrados</span>
+                    <p id="stat-total" class="font-serif text-3xl font-semibold text-charcoal-900 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- Filtros: Estado + Día -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-cream-200 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="filter-status-all" onclick="setOwnerStatusFilter('all')" class="px-4 py-2 rounded-full text-xs font-medium bg-charcoal-900 text-cream-50 transition-colors">
+                        Todos
+                    </button>
+                    <button type="button" id="filter-status-pendiente" onclick="setOwnerStatusFilter('pendiente')" class="px-4 py-2 rounded-full text-xs font-medium bg-cream-100 text-charcoal-800 hover:bg-amber-50 transition-colors">
+                        Por confirmar (Seña)
+                    </button>
+                    <button type="button" id="filter-status-confirmado" onclick="setOwnerStatusFilter('confirmado')" class="px-4 py-2 rounded-full text-xs font-medium bg-cream-100 text-charcoal-800 hover:bg-emerald-50 transition-colors">
+                        Reservados
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <label for="owner-filter-date" class="text-xs text-charcoal-800/70 font-medium">Filtrar día:</label>
+                    <input type="date" id="owner-filter-date" onchange="setOwnerDateFilter(this.value)" class="px-3 py-1.5 rounded-xl border border-cream-300 bg-cream-50/70 text-xs text-charcoal-900 focus:outline-none focus:border-blush-500">
+                    <button type="button" onclick="filterOwnerToday()" class="px-3 py-1.5 rounded-xl bg-blush-50 hover:bg-blush-100 text-blush-500 text-xs font-medium transition-colors">
+                        Hoy
+                    </button>
+                    <button type="button" onclick="setOwnerDateFilter('')" class="px-3 py-1.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-charcoal-800 text-xs font-medium transition-colors">
+                        Todos los días
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lista de Turnos Agrupados por Día -->
+            <div id="owner-bookings-list" class="space-y-6">
+                <!-- Renderizado por JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== PIE DE PÁGINA ==================== -->
+    <footer class="bg-charcoal-900 text-cream-200 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blush-400 to-champagne-400 flex items-center justify-center text-white">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl font-semibold text-white block leading-none">Juu Nails</span>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-cream-200/50 block mt-1">Nail Art Studio</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+                <a href="https://www.instagram.com/juu_nailss___/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-blush-500 text-white transition-colors">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    <span>@juu_nailss___</span>
+                </a>
+                <a href="https://wa.me/5492617712452?text=Hola%20Juu%20Nails!%20Quisiera%20consultar%20por%20un%20turno." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-[#25D366] text-white transition-colors">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    <span>WhatsApp: 261 7712452</span>
+                </a>
+            </div>
+
+            <div class="text-xs text-cream-200/65 text-center md:text-right space-y-1">
+                <p>Horarios: 10:30 hs y de 14:30 a 20:30 hs (cada 2 hs)</p>
+                <p class="text-cream-200/45">© 2026 Juu Nails • Seña de $5.000 para reservar</p>
+                <button type="button" id="footer-owner-btn" onclick="handleOwnerFooterClick()" class="inline-flex items-center gap-1.5 text-[11px] text-cream-200/45 hover:text-cream-100 transition-colors pt-1">
+                    <i data-lucide="lock" class="w-3 h-3"></i>
+                    <span id="footer-owner-label">Acceso Dueña</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL LOGIN MODO DUEÑA ==================== -->
+    <div id="owner-login-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'owner-login-modal')">
+        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl fade-in space-y-5">
+            <button type="button" onclick="closeModal('owner-login-modal')" aria-label="Cerrar" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-cream-100 text-charcoal-800/60 flex items-center justify-center">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center">
+                    <i data-lucide="lock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-serif text-2xl font-medium text-charcoal-900">Acceso Dueña</h3>
+                    <p class="text-xs text-charcoal-800/65">Administra fotos, reseñas y turnos por día</p>
+                </div>
+            </div>
+
+            <form onsubmit="handleOwnerLogin(event)" class="space-y-4">
+                <div>
+                    <label for="owner-login-user" class="text-xs font-medium text-charcoal-800/80 block mb-1.5">Usuario</label>
+                    <input type="text" id="owner-login-user" autocomplete="username" placeholder="juanavillalba" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                </div>
+                <div>
+                    <label for="owner-login-pass" class="text-xs font-medium text-charcoal-800/80 block mb-1.5">Contraseña</label>
+                    <div class="relative">
+                        <input type="password" id="owner-login-pass" autocomplete="current-password" placeholder="••••••••" class="w-full px-4 py-2.5 pr-10 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                        <button type="button" onclick="togglePasswordVisibility('owner-login-pass')" class="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-800/50 hover:text-charcoal-900" aria-label="Mostrar u ocultar contraseña">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="owner-login-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+
+                <button type="submit" class="w-full py-3 rounded-full bg-charcoal-900 hover:bg-blush-500 text-cream-50 text-sm font-medium transition-colors shadow-sm">
+                    Ingresar al Modo Dueña
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CAMBIAR CONTRASEÑA ==================== -->
+    <div id="change-password-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'change-password-modal')">
+        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl fade-in space-y-5">
+            <button type="button" onclick="closeModal('change-password-modal')" aria-label="Cerrar" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-cream-100 text-charcoal-800/60 flex items-center justify-center">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-cream-100 text-champagne-600 flex items-center justify-center">
+                    <i data-lucide="key-round" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-serif text-2xl font-medium text-charcoal-900">Cambiar Contraseña</h3>
+                    <p class="text-xs text-charcoal-800/65">Usuario: <strong>juanavillalba</strong></p>
+                </div>
+            </div>
+
+            <form onsubmit="handleChangePassword(event)" class="space-y-4">
+                <div>
+                    <label for="cp-current" class="text-xs font-medium text-charcoal-800/80 block mb-1.5">Contraseña actual</label>
+                    <input type="password" id="cp-current" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                </div>
+                <div>
+                    <label for="cp-new" class="text-xs font-medium text-charcoal-800/80 block mb-1.5">Nueva contraseña</label>
+                    <input type="password" id="cp-new" minlength="4" placeholder="Mínimo 4 caracteres" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                </div>
+                <div>
+                    <label for="cp-confirm" class="text-xs font-medium text-charcoal-800/80 block mb-1.5">Confirmar nueva contraseña</label>
+                    <input type="password" id="cp-confirm" minlength="4" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                </div>
+
+                <div id="cp-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+
+                <button type="submit" class="w-full py-3 rounded-full bg-charcoal-900 hover:bg-blush-500 text-cream-50 text-sm font-medium transition-colors shadow-sm">
+                    Guardar nueva contraseña
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL AGENDAR TURNO MANUAL (MODO DUEÑA) ==================== -->
+    <div id="manual-booking-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'manual-booking-modal')">
+        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl fade-in space-y-5">
+            <button type="button" onclick="closeModal('manual-booking-modal')" aria-label="Cerrar" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-cream-100 text-charcoal-800/60 flex items-center justify-center">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div>
+                <h3 class="font-serif text-2xl font-medium text-charcoal-900">Agregar Turno Manual</h3>
+                <p class="text-xs text-charcoal-800/65 mt-0.5">Para turnos recibidos por WhatsApp o Instagram</p>
+            </div>
+
+            <form onsubmit="handleManualBookingSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="mb-name" class="text-xs font-medium text-charcoal-800/80 block mb-1.5">Nombre de la clienta *</label>
+                    <input type="text" id="mb-name" placeholder="Ej. Sofía" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                </div>
+                <div>
+                    <label for="mb-service" class="text-xs font-medium text-charcoal-800/80 block mb-1.5">Servicio *</label>
+                    <select id="mb-service" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                        <option value="Soft Gel">Soft Gel</option>
+                        <option value="Semipermanente">Semipermanente</option>
+                        <option value="Kapping">Kapping</option>
+                        <option value="Esculpidas">Esculpidas</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="mb-date" class="text-xs font-medium text-charcoal-800/80 block mb-1.5">Fecha *</label>
+                        <input type="date" id="mb-date" class="w-full px-3 py-2.5 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                    </div>
+                    <div>
+                        <label for="mb-time" class="text-xs font-medium text-charcoal-800/80 block mb-1.5">Horario *</label>
+                        <select id="mb-time" class="w-full px-3 py-2.5 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                            <option value="10:30">10:30 hs</option>
+                            <option value="14:30">14:30 hs</option>
+                            <option value="16:30">16:30 hs</option>
+                            <option value="18:30">18:30 hs</option>
+                            <option value="20:30">20:30 hs</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="mb-status" class="text-xs font-medium text-charcoal-800/80 block mb-1.5">Estado</label>
+                    <select id="mb-status" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                        <option value="confirmado">Reservado (Seña abonada)</option>
+                        <option value="pendiente">Por confirmar (Pendiente de seña)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="mb-notes" class="text-xs font-medium text-charcoal-800/80 block mb-1.5">Notas opcionales</label>
+                    <input type="text" id="mb-notes" placeholder="Ej. Retiro + diseño french" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:border-blush-500">
+                </div>
+
+                <div id="mb-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+
+                <button type="submit" class="w-full py-3 rounded-full bg-charcoal-900 hover:bg-blush-500 text-cream-50 text-sm font-medium transition-colors shadow-sm">
+                    Guardar turno
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX DE FOTO AMPLIADA (SIN NOMBRE NI TÍTULO) ==================== -->
+    <div id="work-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeWorkModalOnBackdrop(event)">
+        <div class="relative bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl fade-in">
+            <button type="button" onclick="closeWorkModal()" aria-label="Cerrar vista previa" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-charcoal-900 flex items-center justify-center shadow-md">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="bg-cream-200 aspect-[4/5] max-h-[72vh] w-full">
+                <img id="modal-work-img" src="" alt="Vista ampliada" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 sm:p-5 bg-white flex items-center justify-between gap-3">
+                <span class="text-xs text-charcoal-800/70">¿Te gustaría este diseño?</span>
+                <button type="button" onclick="selectWorkForBooking()" class="px-6 py-3 rounded-full bg-charcoal-900 text-cream-50 text-xs sm:text-sm font-medium hover:bg-blush-500 transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                    <span>Quiero este diseño</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICACIÓN TOAST ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-charcoal-900 text-cream-50 px-5 py-3 rounded-full text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-blush-400"></i>
+        <span id="toast-msg">Listo</span>
+    </div>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        // Captura el HTML limpio antes de que JS modifique el DOM (para poder exportar con fotos fijas)
+        const PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+        // =========================================================================
+        // 1. CONFIGURACIÓN PRINCIPAL DE JUU NAILS (+ SUPABASE EN LA NUBE)
+        // =========================================================================
+        const SUPABASE_URL = "https://yfnkawdybpzjdmmhsuko.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_Ljk6FyNM1NaQRucDoFuZGQ_4BjRQyP4";
+        const SUPABASE_OWNER_EMAIL = "juanavillalba@juunails.com"; // Correo de la dueña en Supabase Auth
+        const SUPABASE_STORAGE_BUCKET = "juu-gallery";
+
+        const WHATSAPP_NUMBER = "5492617712452";
+        const STORAGE_GALLERY_KEY = "juu_nails_gallery_photos_v1";
+        const STORAGE_SELECTED_WORK_KEY = "juu_nails_selected_ref_v1";
+        const STORAGE_SELECTED_WORK_ID_KEY = "juu_nails_selected_ref_id_v1";
+        const STORAGE_REVIEWS_KEY = "juu_nails_reviews_v1";
+        const STORAGE_BOOKINGS_KEY = "juu_nails_bookings_v1";
+        const STORAGE_OWNER_PASS_KEY = "juu_nails_owner_pass_hash_v1";
+        const SESSION_OWNER_KEY = "juu_nails_owner_logged_v1";
+        const OWNER_USERNAME = "juanavillalba";
+        const IDB_NAME = "juu_nails_db";
+        const IDB_VERSION = 3;
+        const IDB_STORE_GALLERY = "gallery";
+        const IDB_STORE_META = "meta";
+        const IDB_STORE_REVIEWS = "reviews";
+        const IDB_STORE_BOOKINGS = "bookings";
+        const MIN_RESENAS_VISIBLES = 1;
+
+        // Contraseña configurada de la dueña en modo local (por defecto: juu_nails)
+        /*__OWNER_PASS_START__*/
+        const OWNER_CONFIGURED_PASS_HASH = "";
+        /*__OWNER_PASS_END__*/
+
+        // Fotos fijas que verán todas tus clientas al publicar la página.
+        // Puedes agregar rutas de la carpeta img/ (ej: "img/unas-1.jpg") o usar "Guardar HTML con cambios".
+        /*__TRABAJOS_FIJOS_START__*/
+        const TRABAJOS_FIJOS = [];
+        /*__TRABAJOS_FIJOS_END__*/
+
+        // Reseñas fijas incrustadas en el HTML (se actualizan al usar "Guardar HTML con cambios").
+        /*__RESENAS_FIJAS_START__*/
+        const RESENAS_FIJAS = [];
+        /*__RESENAS_FIJAS_END__*/
+
+        // Horarios exactos: de 10:30 a 20:30 cada 2 horas, dejando libre de 12:30 a 14:30
+        const HORARIOS_DISPONIBLES = ["10:30", "14:30", "16:30", "18:30", "20:30"];
+
+        // Únicamente los 4 servicios solicitados (sin precios)
+        const SERVICIOS = [
+            {
+                id: "soft-gel",
+                nombre: "Soft Gel",
+                descripcion: "Extensiones livianas, flexibles y de acabado natural en el largo y forma que prefieras."
+            },
+            {
+                id: "semipermanente",
+                nombre: "Semipermanente",
+                descripcion: "Preparación prolija de cutículas y esmaltado semipermanente de alto brillo y duración."
+            },
+            {
+                id: "kapping",
+                nombre: "Kapping",
+                descripcion: "Baño de gel nivelador sobre tu uña natural para reforzarla, protegerla y evitar quebraduras."
+            },
+            {
+                id: "esculpidas",
+                nombre: "Esculpidas",
+                descripcion: "Construcción a medida para lograr el largo, estructura y resistencia ideales para tus manos."
+            }
+        ];
+
+        // Estado reactivo de la aplicación
+        let supabaseClient = null;
+        let misTrabajos = [];
+        let hiddenFixedIds = [];
+        let misResenas = [];
+        let hiddenFixedReviewIds = [];
+        let misTurnos = [];
+        let reservedSlotsForSelectedDate = new Set();
+        let activeOwnerPassHash = "";
+        let state = {
+            selectedServiceIds: [],
+            selectedReferenceWork: null,
+            date: "",
+            time: "",
+            activeModalWorkId: null,
+            reviewRating: 5,
+            isOwner: false,
+            ownerStatusFilter: "all",
+            ownerDateFilter: ""
+        };
+
+        function initSupabaseClient() {
+            if (
+                SUPABASE_URL.trim() &&
+                SUPABASE_ANON_KEY.trim() &&
+                window.supabase &&
+                typeof window.supabase.createClient === "function"
+            ) {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL.trim(), SUPABASE_ANON_KEY.trim());
+                return true;
+            }
+            supabaseClient = null;
+            return false;
+        }
+
+        function isSupabaseActive() {
+            return Boolean(supabaseClient);
+        }
+
+        function dataUrlToBlob(dataUrl) {
+            const parts = dataUrl.split(",");
+            const mimeMatch = parts[0].match(/:(.*?);/);
+            const mime = mimeMatch ? mimeMatch[1] : "image/jpeg";
+            const binary = atob(parts[1]);
+            const len = binary.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return new Blob([bytes], { type: mime });
+        }
+
+        // =========================================================================
+        // 2. INICIALIZACIÓN Y PERSISTENCIA (SUPABASE + INDEXEDDB RESPALDO)
+        // =========================================================================
+        document.addEventListener("DOMContentLoaded", async () => {
+            initSupabaseClient();
+            renderServices();
+            renderBookingServicesPills();
+            renderReviewStarsPicker();
+            initDateAndSlots();
+            await loadOwnerAuth();
+            await Promise.all([
+                loadPersistedGallery(),
+                loadPersistedReviews(),
+                loadPersistedBookings()
+            ]);
+            await loadReservedSlotsForDate(state.date);
+            applyOwnerModeUI();
+            renderGallery();
+            renderReviewsIfReady();
+            renderTimeSlots();
+            renderOwnerDashboard();
+            if (window.location.search.includes("admin") && !state.isOwner) {
+                openOwnerLoginModal();
+            }
+            lucide.createIcons();
+        });
+
+        function openGalleryDB() {
+            return new Promise((resolve, reject) => {
+                if (!("indexedDB" in window)) {
+                    reject(new Error("IndexedDB no disponible"));
+                    return;
+                }
+                const request = indexedDB.open(IDB_NAME, IDB_VERSION);
+                request.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE_GALLERY)) {
+                        db.createObjectStore(IDB_STORE_GALLERY, { keyPath: "id" });
+                    }
+                    if (!db.objectStoreNames.contains(IDB_STORE_META)) {
+                        db.createObjectStore(IDB_STORE_META, { keyPath: "key" });
+                    }
+                    if (!db.objectStoreNames.contains(IDB_STORE_REVIEWS)) {
+                        db.createObjectStore(IDB_STORE_REVIEWS, { keyPath: "id" });
+                    }
+                    if (!db.objectStoreNames.contains(IDB_STORE_BOOKINGS)) {
+                        db.createObjectStore(IDB_STORE_BOOKINGS, { keyPath: "id" });
+                    }
+                };
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function dbGetAllPhotos() {
+            const db = await openGalleryDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE_GALLERY, "readonly");
+                const req = tx.objectStore(IDB_STORE_GALLERY).getAll();
+                req.onsuccess = () => {
+                    const items = Array.isArray(req.result) ? req.result : [];
+                    items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    resolve(items);
+                };
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function dbPutPhoto(photo) {
+            const db = await openGalleryDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE_GALLERY, "readwrite");
+                tx.objectStore(IDB_STORE_GALLERY).put(photo);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function dbDeletePhoto(id) {
+            const db = await openGalleryDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE_GALLERY, "readwrite");
+                tx.objectStore(IDB_STORE_GALLERY).delete(id);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function dbGetMeta(key, defaultValue = null) {
+            const db = await openGalleryDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE_META, "readonly");
+                const req = tx.objectStore(IDB_STORE_META).get(key);
+                req.onsuccess = () => resolve(req.result ? req.result.value : defaultValue);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function dbSetMeta(key, value) {
+            const db = await openGalleryDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE_META, "readwrite");
+                tx.objectStore(IDB_STORE_META).put({ key, value });
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        function getNormalizedFixedWorks() {
+            if (!Array.isArray(TRABAJOS_FIJOS)) return [];
+            return TRABAJOS_FIJOS
+                .map((item, idx) => {
+                    if (typeof item === "string" && item.trim()) {
+                        const cleanPath = item.trim();
+                        const safeId = `fija-${idx}-${cleanPath.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+                        return { id: safeId, imagen: cleanPath, isFixed: true };
+                    }
+                    if (item && typeof item === "object" && item.imagen) {
+                        const rawId = String(item.id || `fija-${idx}`);
+                        const safeId = rawId.replace(/[^a-zA-Z0-9_-]/g, "_");
+                        return { id: safeId, imagen: item.imagen, isFixed: true };
+                    }
+                    return null;
+                })
+                .filter(Boolean)
+                .filter(item => !hiddenFixedIds.includes(item.id));
+        }
+
+        async function loadPersistedGallery() {
+            let uploadedPhotos = [];
+
+            if (isSupabaseActive()) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from("gallery_photos")
+                        .select("id, image_url, storage_path, created_at")
+                        .order("created_at", { ascending: false });
+                    if (error) throw error;
+                    uploadedPhotos = (data || []).map(row => ({
+                        id: row.id,
+                        imagen: row.image_url,
+                        storagePath: row.storage_path || "",
+                        createdAt: row.created_at ? new Date(row.created_at).getTime() : 0,
+                        isFixed: false
+                    }));
+                } catch (err) {
+                    console.warn("Error cargando galería desde Supabase:", err);
+                }
+            } else {
+                try {
+                    hiddenFixedIds = await dbGetMeta("hidden_fixed_ids", []);
+                    if (!Array.isArray(hiddenFixedIds)) hiddenFixedIds = [];
+
+                    uploadedPhotos = await dbGetAllPhotos();
+
+                    // Migrar fotos previas guardadas en localStorage (si existían) hacia IndexedDB
+                    const legacyRaw = localStorage.getItem(STORAGE_GALLERY_KEY);
+                    if (legacyRaw) {
+                        const legacyParsed = JSON.parse(legacyRaw);
+                        if (Array.isArray(legacyParsed) && legacyParsed.length > 0) {
+                            const existingIds = new Set(uploadedPhotos.map(p => p.id));
+                            const baseTime = Date.now();
+                            for (let i = 0; i < legacyParsed.length; i++) {
+                                const item = legacyParsed[i];
+                                if (item && item.id && item.imagen && !existingIds.has(item.id)) {
+                                    const migrated = {
+                                        id: item.id,
+                                        imagen: item.imagen,
+                                        createdAt: item.createdAt || (baseTime - i)
+                                    };
+                                    await dbPutPhoto(migrated);
+                                    uploadedPhotos.push(migrated);
+                                }
+                            }
+                            uploadedPhotos.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        }
+                        localStorage.removeItem(STORAGE_GALLERY_KEY);
+                    }
+                } catch (err) {
+                    console.warn("IndexedDB no disponible, usando localStorage como respaldo:", err);
+                    try {
+                        const fallback = localStorage.getItem(STORAGE_GALLERY_KEY);
+                        if (fallback) {
+                            const parsed = JSON.parse(fallback);
+                            if (Array.isArray(parsed)) uploadedPhotos = parsed;
+                        }
+                    } catch (e) {}
+                }
+            }
+
+            const fixedWorks = getNormalizedFixedWorks();
+            const fixedIds = new Set(fixedWorks.map(w => w.id));
+            const uniqueUploaded = uploadedPhotos
+                .filter(item => item && item.imagen && !fixedIds.has(item.id))
+                .map(item => ({
+                    id: item.id,
+                    imagen: item.imagen,
+                    storagePath: item.storagePath || "",
+                    createdAt: item.createdAt || 0,
+                    isFixed: false
+                }));
+
+            misTrabajos = [...uniqueUploaded, ...fixedWorks];
+
+            // Restaurar diseño seleccionado de referencia (sin saturar localStorage)
+            try {
+                let refId = localStorage.getItem(STORAGE_SELECTED_WORK_ID_KEY);
+                if (!refId) {
+                    const legacyRef = localStorage.getItem(STORAGE_SELECTED_WORK_KEY);
+                    if (legacyRef) {
+                        const parsedRef = JSON.parse(legacyRef);
+                        if (parsedRef && parsedRef.id) {
+                            refId = parsedRef.id;
+                            localStorage.setItem(STORAGE_SELECTED_WORK_ID_KEY, refId);
+                        }
+                        localStorage.removeItem(STORAGE_SELECTED_WORK_KEY);
+                    }
+                }
+                if (refId) {
+                    const found = misTrabajos.find(w => w.id === refId);
+                    if (found) {
+                        state.selectedReferenceWork = found;
+                        document.getElementById("ref-box-img").src = found.imagen;
+                        document.getElementById("selected-reference-box").classList.remove("hidden");
+                    }
+                }
+            } catch (err) {
+                console.warn("No se pudo restaurar la referencia guardada:", err);
+            }
+
+            updateHeroFeaturedImage();
+            updateSelectionCounters();
+            updateExportButtonVisibility();
+        }
+
+        function updateExportButtonVisibility() {
+            const btn = document.getElementById("export-html-btn");
+            if (!btn) return;
+            if (state.isOwner && (misTrabajos.length > 0 || misResenas.length > 0)) {
+                btn.classList.remove("hidden");
+            } else {
+                btn.classList.add("hidden");
+            }
+        }
+
+        function updateHeroFeaturedImage() {
+            const heroImg = document.getElementById("hero-featured-img");
+            const heroPlaceholder = document.getElementById("hero-placeholder");
+
+            if (misTrabajos.length > 0 && misTrabajos[0].imagen) {
+                heroImg.src = misTrabajos[0].imagen;
+                heroImg.classList.remove("hidden");
+                heroPlaceholder.classList.add("hidden");
+            } else {
+                heroImg.src = "";
+                heroImg.classList.add("hidden");
+                heroPlaceholder.classList.remove("hidden");
+            }
+        }
+
+        // =========================================================================
+       let pendingReviewPhotoDataUrl = "";
+
+        async function handleReviewPhotoSelect(event) {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            if (!file) return;
+            try {
+                // Comprime a max 600px para ocupar muy poco espacio
+                pendingReviewPhotoDataUrl = await compressImageFile(file, 600, 0.78);
+                document.getElementById("review-photo-preview").src = pendingReviewPhotoDataUrl;
+                document.getElementById("review-photo-preview-wrap").classList.remove("hidden");
+                document.getElementById("review-photo-btn-label").textContent = "Cambiar foto";
+            } catch (err) {
+                showToast("No se pudo procesar la imagen.");
+            }
+        }
+
+        function clearReviewPhoto() {
+            pendingReviewPhotoDataUrl = "";
+            const wrap = document.getElementById("review-photo-preview-wrap");
+            const img = document.getElementById("review-photo-preview");
+            const lbl = document.getElementById("review-photo-btn-label");
+            if (img) img.src = "";
+            if (wrap) wrap.classList.add("hidden");
+            if (lbl) lbl.textContent = "Agregar foto";
+        }
+
+        function openReviewPhotoModal(imgUrl) {
+            if (!imgUrl) return;
+            state.activeModalWorkId = null;
+            document.getElementById("modal-work-img").src = imgUrl;
+            document.getElementById("work-modal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        async function loadPersistedReviews() {
+            let savedReviews = [];
+
+            if (isSupabaseActive()) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from("reviews")
+                        .select("id, nombre, servicio, texto, estrellas, foto_url, created_at")
+                        .order("created_at", { ascending: false });
+                    if (error) throw error;
+                    savedReviews = (data || []).map(r => ({
+                        id: r.id,
+                        nombre: r.nombre || "Clienta",
+                        servicio: r.servicio || "",
+                        texto: r.texto || "",
+                        estrellas: r.estrellas || 5,
+                        foto: r.foto_url || "",
+                        createdAt: r.created_at ? new Date(r.created_at).getTime() : 0
+                    }));
+                } catch (err) {
+                    console.warn("Error cargando reseñas desde Supabase:", err);
+                }
+            } else {
+                try {
+                    hiddenFixedReviewIds = await dbGetMeta("hidden_fixed_review_ids", []);
+                    if (!Array.isArray(hiddenFixedReviewIds)) hiddenFixedReviewIds = [];
+                    savedReviews = await dbGetAllReviews();
+                } catch (err) {
+                    try {
+                        const fallback = localStorage.getItem(STORAGE_REVIEWS_KEY);
+                        if (fallback) {
+                            const parsed = JSON.parse(fallback);
+                            if (Array.isArray(parsed)) savedReviews = parsed;
+                        }
+                    } catch (e) {}
+                }
+            }
+
+            const fixedReviews = getNormalizedFixedReviews();
+            const fixedIds = new Set(fixedReviews.map(r => r.id));
+            const uniqueSaved = savedReviews
+                .filter(r => r && !fixedIds.has(r.id))
+                .map(r => ({
+                    id: r.id,
+                    nombre: r.nombre || "Clienta",
+                    servicio: r.servicio || "",
+                    texto: r.texto || "",
+                    estrellas: Math.min(5, Math.max(1, Number(r.estrellas) || 5)),
+                    foto: r.foto || r.foto_url || "",
+                    createdAt: r.createdAt || 0,
+                    isFixed: false
+                }));
+
+            misResenas = [...uniqueSaved, ...fixedReviews];
+            updateExportButtonVisibility();
+        }
+
+        function renderReviewsIfReady() {
+            const section = document.getElementById("resenas-section");
+            const grid = document.getElementById("resenas-grid");
+            updateExportButtonVisibility();
+
+            if (misResenas.length >= MIN_RESENAS_VISIBLES) {
+                section.classList.remove("hidden");
+                grid.innerHTML = misResenas.map(r => {
+                    const rating = Math.min(5, Math.max(1, Number(r.estrellas) || 5));
+                    const starsHtml = Array.from({ length: 5 }, (_, idx) => {
+                        const filled = idx < rating;
+                        return `<i data-lucide="star" class="w-3.5 h-3.5 ${filled ? 'fill-champagne-400 text-champagne-500' : 'text-cream-300'}"></i>`;
+                    }).join("");
+
+                    const hasText = Boolean(r.texto && r.texto.trim());
+                    const hasPhoto = Boolean(r.foto);
+
+                    return `
+                        <div class="group relative p-4 rounded-2xl bg-white border border-cream-200 shadow-soft flex flex-col justify-between gap-2.5 fade-in">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-0.5">${starsHtml}</div>
+                                    ${state.isOwner ? `
+                                    <button
+                                        type="button"
+                                        onclick="deleteReview('${escapeHtml(r.id)}')"
+                                        title="Eliminar reseña"
+                                        aria-label="Eliminar reseña"
+                                        class="w-6 h-6 rounded-full bg-cream-100 hover:bg-red-600 text-charcoal-800/50 hover:text-white flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-all"
+                                    >
+                                        <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                    </button>
+                                    ` : ''}
+                                </div>
+
+                                <div class="flex items-start gap-2.5">
+                                    ${hasPhoto ? `
+                                    <img
+                                        src="${escapeHtml(r.foto)}"
+                                        alt="Foto reseña"
+                                        loading="lazy"
+                                        onclick="openReviewPhotoModal('${escapeHtml(r.foto)}')"
+                                        title="Tocar para ampliar"
+                                        class="w-14 h-14 rounded-xl object-cover shrink-0 border border-cream-200 cursor-pointer hover:opacity-90 transition-opacity"
+                                    >
+                                    ` : ''}
+                                    ${hasText ? `<p class="text-xs text-charcoal-800/80 italic leading-relaxed line-clamp-4">"${escapeHtml(r.texto)}"</p>` : ''}
+                                </div>
+                            </div>
+
+                            <div class="pt-1.5 border-t border-cream-100 flex items-center justify-between gap-2">
+                                <p class="text-xs font-semibold text-charcoal-900 truncate">${escapeHtml(r.nombre || "Clienta")}</p>
+                                ${r.servicio ? `<p class="text-[11px] text-charcoal-800/50 truncate">${escapeHtml(r.servicio)}</p>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+                lucide.createIcons();
+            } else {
+                section.classList.add("hidden");
+            }
+        }
+
+        function setReviewRating(stars) {
+            state.reviewRating = stars;
+            renderReviewStarsPicker();
+        }
+
+        function renderReviewStarsPicker() {
+            const container = document.getElementById("review-stars-picker");
+            if (!container) return;
+
+            container.innerHTML = [1, 2, 3, 4, 5].map(num => {
+                const active = num <= state.reviewRating;
+                return `
+                    <button
+                        type="button"
+                        onclick="setReviewRating(${num})"
+                        aria-label="${num} estrella${num > 1 ? 's' : ''}"
+                        class="p-1 rounded-lg hover:bg-cream-100 transition-transform hover:scale-110"
+                    >
+                        <i data-lucide="star" class="w-5 h-5 ${active ? 'fill-champagne-400 text-champagne-500' : 'text-cream-300'}"></i>
+                    </button>
+                `;
+            }).join("");
+            lucide.createIcons();
+        }
+
+        function openPostBookingReview(scrollToCard = true) {
+            const card = document.getElementById("post-booking-review-card");
+            if (!card) return;
+
+            const clientName = document.getElementById("client-name")?.value.trim();
+            const reviewNameInput = document.getElementById("review-name");
+            const reviewServiceInput = document.getElementById("review-service");
+
+            if (clientName && reviewNameInput && !reviewNameInput.value) {
+                reviewNameInput.value = clientName;
+            }
+
+            if (reviewServiceInput && !reviewServiceInput.value) {
+                const selectedNames = state.selectedServiceIds
+                    .map(id => SERVICIOS.find(s => s.id === id)?.nombre)
+                    .filter(Boolean);
+                if (selectedNames.length > 0) {
+                    reviewServiceInput.value = selectedNames.join(", ");
+                }
+            }
+
+            document.getElementById("review-error")?.classList.add("hidden");
+            card.classList.remove("hidden");
+            renderReviewStarsPicker();
+
+            if (scrollToCard) {
+                card.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
+
+        function hidePostBookingReview() {
+            document.getElementById("post-booking-review-card")?.classList.add("hidden");
+        }
+
+        async function submitPostBookingReview() {
+            const nameInput = document.getElementById("review-name");
+            const serviceInput = document.getElementById("review-service");
+            const textInput = document.getElementById("review-text");
+            const errorBox = document.getElementById("review-error");
+            const submitBtn = document.getElementById("submit-review-btn");
+
+            // Todos los campos son opcionales; solo requiere estrellas (siempre 5 por defecto), texto o foto
+            const nombre = nameInput.value.trim() || "Clienta";
+            const servicio = serviceInput.value.trim();
+            const texto = textInput.value.trim();
+            const estrellas = state.reviewRating || 5;
+
+            errorBox.classList.add("hidden");
+            if (submitBtn) submitBtn.disabled = true;
+
+            const reviewId = "juu-resena-" + Date.now();
+            let finalPhotoUrl = pendingReviewPhotoDataUrl || "";
+
+            if (isSupabaseActive()) {
+                try {
+                    if (pendingReviewPhotoDataUrl) {
+                        const filePath = `resenas/${reviewId}.jpg`;
+                        const blob = dataUrlToBlob(pendingReviewPhotoDataUrl);
+                        const { error: upErr } = await supabaseClient.storage
+                            .from(SUPABASE_STORAGE_BUCKET)
+                            .upload(filePath, blob, { contentType: "image/jpeg", upsert: true });
+                        if (!upErr) {
+                            const { data: pubData } = supabaseClient.storage
+                                .from(SUPABASE_STORAGE_BUCKET)
+                                .getPublicUrl(filePath);
+                            finalPhotoUrl = pubData?.publicUrl || "";
+                        }
+                    }
+
+                    const { error } = await supabaseClient
+                        .from("reviews")
+                        .insert({
+                            id: reviewId,
+                            nombre,
+                            servicio,
+                            texto,
+                            estrellas,
+                            foto_url: finalPhotoUrl
+                        });
+                    if (error) throw error;
+                } catch (err) {
+                    console.error("Error guardando reseña en Supabase:", err);
+                    if (submitBtn) submitBtn.disabled = false;
+                    showToast("No se pudo guardar la reseña en la nube.");
+                    return;
+                }
+            } else {
+                try {
+                    await dbPutReview({
+                        id: reviewId,
+                        nombre,
+                        servicio,
+                        texto,
+                        estrellas,
+                        foto: finalPhotoUrl,
+                        createdAt: Date.now()
+                    });
+                } catch (err) {
+                    try {
+                        const localOnly = misResenas.filter(r => !r.isFixed);
+                        localStorage.setItem(STORAGE_REVIEWS_KEY, JSON.stringify([{
+                            id: reviewId, nombre, servicio, texto, estrellas, foto: finalPhotoUrl, createdAt: Date.now()
+                        }, ...localOnly]));
+                    } catch (e) {}
+                }
+            }
+
+            if (submitBtn) submitBtn.disabled = false;
+
+            misResenas.unshift({
+                id: reviewId,
+                nombre,
+                servicio,
+                texto,
+                estrellas,
+                foto: finalPhotoUrl,
+                createdAt: Date.now(),
+                isFixed: false
+            });
+
+            textInput.value = "";
+            clearReviewPhoto();
+            state.reviewRating = 5;
+            hidePostBookingReview();
+            renderReviewsIfReady();
+            showToast("¡Gracias por tu reseña!");
+
+            const resenasSection = document.getElementById("resenas-section");
+            if (resenasSection && !resenasSection.classList.contains("hidden")) {
+                resenasSection.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        async function deleteReview(id) {
+            if (!state.isOwner) return;
+            const target = misResenas.find(r => r.id === id);
+
+            if (isSupabaseActive()) {
+                try {
+                    const { error } = await supabaseClient
+                        .from("reviews")
+                        .delete()
+                        .eq("id", id);
+                    if (error) throw error;
+                    if (target?.foto && target.foto.includes("/resenas/")) {
+                        await supabaseClient.storage
+                            .from(SUPABASE_STORAGE_BUCKET)
+                            .remove([`resenas/${id}.jpg`]);
+                    }
+                } catch (err) {
+                    console.error("Error eliminando reseña:", err);
+                    showToast("No se pudo eliminar la reseña.");
+                    return;
+                }
+                misResenas = misResenas.filter(r => r.id !== id);
+            } else {
+                misResenas = misResenas.filter(r => r.id !== id);
+                try {
+                    await dbDeleteReview(id);
+                    if (target && target.isFixed) {
+                        if (!hiddenFixedReviewIds.includes(id)) {
+                            hiddenFixedReviewIds.push(id);
+                            await dbSetMeta("hidden_fixed_review_ids", hiddenFixedReviewIds);
+                        }
+                    }
+                } catch (err) {
+                    try {
+                        const localOnly = misResenas.filter(r => !r.isFixed);
+                        localStorage.setItem(STORAGE_REVIEWS_KEY, JSON.stringify(localOnly));
+                    } catch (e) {}
+                }
+            }
+
+            renderReviewsIfReady();
+            showToast("Reseña eliminada");
+        }
+
+        // =========================================================================
+        // 4. SERVICIOS (4 ÚNICOS, SIN PRECIOS)
+        // =========================================================================
+        function renderServices() {
+            const grid = document.getElementById("services-grid");
+            grid.innerHTML = SERVICIOS.map(srv => {
+                const isSelected = state.selectedServiceIds.includes(srv.id);
+                return `
+                    <div onclick="toggleService('${srv.id}')" class="cursor-pointer rounded-3xl bg-white p-6 border ${isSelected ? 'border-blush-500 ring-2 ring-blush-200/80' : 'border-cream-200 hover:border-blush-300'} shadow-soft flex flex-col justify-between transition-all duration-200">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <h3 class="font-serif text-2xl font-semibold text-charcoal-900">${srv.nombre}</h3>
+                                <span class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${isSelected ? 'bg-blush-500 text-white' : 'bg-cream-100 text-charcoal-800'}">
+                                    <i data-lucide="${isSelected ? 'check' : 'plus'}" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <p class="text-sm text-charcoal-800/70 font-light leading-relaxed">${srv.descripcion}</p>
+                        </div>
+
+                        <div class="pt-4 mt-5 border-t border-cream-100 flex items-center justify-between text-xs">
+                            <span class="text-charcoal-800/55">Seña $5.000</span>
+                            <span class="font-medium ${isSelected ? 'text-blush-500' : 'text-charcoal-900'}">
+                                ${isSelected ? 'Seleccionado' : 'Elegir'}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+            lucide.createIcons();
+        }
+
+        function renderBookingServicesPills() {
+            const container = document.getElementById("booking-services-pills");
+            container.innerHTML = SERVICIOS.map(srv => {
+                const isSelected = state.selectedServiceIds.includes(srv.id);
+                return `
+                    <button type="button" onclick="toggleService('${srv.id}')" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border transition-all flex items-center gap-1.5 ${isSelected ? 'bg-charcoal-900 text-cream-50 border-charcoal-900 shadow-sm' : 'bg-cream-50/70 text-charcoal-800 border-cream-300 hover:border-blush-400'}">
+                        <i data-lucide="${isSelected ? 'check' : 'plus'}" class="w-3.5 h-3.5 ${isSelected ? 'text-blush-300' : 'text-blush-500'}"></i>
+                        <span>${srv.nombre}</span>
+                    </button>
+                `;
+            }).join("");
+            lucide.createIcons();
+        }
+
+        function toggleService(id) {
+            const idx = state.selectedServiceIds.indexOf(id);
+            if (idx > -1) {
+                state.selectedServiceIds.splice(idx, 1);
+            } else {
+                state.selectedServiceIds.push(id);
+            }
+            updateSelectionCounters();
+            renderServices();
+            renderBookingServicesPills();
+        }
+
+        function updateSelectionCounters() {
+            const totalItems = state.selectedServiceIds.length + (state.selectedReferenceWork ? 1 : 0);
+            const badge = document.getElementById("nav-selected-badge");
+            const countLabel = document.getElementById("booking-services-count");
+
+            countLabel.textContent = `${state.selectedServiceIds.length} elegido${state.selectedServiceIds.length === 1 ? '' : 's'}`;
+
+            if (totalItems > 0) {
+                badge.textContent = totalItems;
+                badge.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+            }
+        }
+
+        // =========================================================================
+        // 5. GALERÍA PERSISTENTE (INDEXEDDB + DRAG & DROP + EXPORTAR HTML FIJO)
+        // =========================================================================
+        function renderGallery() {
+            const grid = document.getElementById("gallery-grid");
+            const emptyState = document.getElementById("empty-gallery-state");
+
+            updateExportButtonVisibility();
+
+            if (misTrabajos.length === 0) {
+                emptyState.classList.remove("hidden");
+                grid.classList.add("hidden");
+                grid.classList.remove("grid");
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.classList.remove("hidden");
+            grid.classList.add("grid");
+
+            grid.innerHTML = misTrabajos.map(item => `
+                <div class="group relative rounded-3xl overflow-hidden bg-cream-200 aspect-[4/5] shadow-soft cursor-pointer fade-in" onclick="openWorkModal('${escapeHtml(item.id)}')">
+                    <img
+                        src="${escapeHtml(item.imagen)}"
+                        alt="Trabajo Juu Nails"
+                        loading="lazy"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    >
+                    ${state.isOwner ? `
+                    <!-- Botón discreto para eliminar foto individual (solo Modo Dueña) -->
+                    <button
+                        type="button"
+                        onclick="event.stopPropagation(); deleteWorkPhoto('${escapeHtml(item.id)}')"
+                        title="Eliminar foto"
+                        aria-label="Eliminar foto"
+                        class="absolute top-3 right-3 w-8 h-8 rounded-full bg-charcoal-900/65 hover:bg-red-600 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-sm"
+                    >
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                    ` : ''}
+
+                    <!-- Acción inferior limpia (sin nombres ni títulos) -->
+                    <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-charcoal-900/50 to-transparent flex justify-center">
+                        <button type="button" onclick="event.stopPropagation(); quickSelectWork('${escapeHtml(item.id)}')" class="w-full py-2.5 px-4 rounded-full bg-white/95 hover:bg-blush-500 text-charcoal-900 hover:text-white text-xs font-medium transition-colors shadow-sm flex items-center justify-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Quiero este diseño</span>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        // Comprime imagen con Canvas (y respeta orientación EXIF cuando createImageBitmap está disponible)
+        async function compressImageFile(file, maxDimension = 1000, quality = 0.82) {
+            if (typeof createImageBitmap === "function") {
+                try {
+                    const bitmap = await createImageBitmap(file);
+                    let width = bitmap.width;
+                    let height = bitmap.height;
+
+                    if (width > height && width > maxDimension) {
+                        height = Math.round((height * maxDimension) / width);
+                        width = maxDimension;
+                    } else if (height > maxDimension) {
+                        width = Math.round((width * maxDimension) / height);
+                        height = maxDimension;
+                    }
+
+                    const canvas = document.createElement("canvas");
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(bitmap, 0, 0, width, height);
+                    bitmap.close();
+                    return canvas.toDataURL("image/jpeg", quality);
+                } catch (err) {
+                    // Continúa con el respaldo FileReader + Image
+                }
+            }
+
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > height && width > maxDimension) {
+                            height = Math.round((height * maxDimension) / width);
+                            width = maxDimension;
+                        } else if (height > maxDimension) {
+                            width = Math.round((width * maxDimension) / height);
+                            height = maxDimension;
+                        }
+
+                        const canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        resolve(canvas.toDataURL("image/jpeg", quality));
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function handleGalleryDragOver(event) {
+            if (!state.isOwner) return;
+            event.preventDefault();
+            const emptyBox = document.getElementById("empty-gallery-state");
+            if (emptyBox) {
+                emptyBox.classList.add("border-blush-400", "bg-blush-50/70");
+            }
+        }
+
+        function handleGalleryDragLeave(event) {
+            if (!state.isOwner) return;
+            const emptyBox = document.getElementById("empty-gallery-state");
+            if (emptyBox && !event.currentTarget.contains(event.relatedTarget)) {
+                emptyBox.classList.remove("border-blush-400", "bg-blush-50/70");
+            }
+        }
+
+        async function handleGalleryDrop(event) {
+            if (!state.isOwner) return;
+            event.preventDefault();
+            const emptyBox = document.getElementById("empty-gallery-state");
+            if (emptyBox) {
+                emptyBox.classList.remove("border-blush-400", "bg-blush-50/70");
+            }
+            const files = Array.from(event.dataTransfer?.files || []).filter(f => f.type.startsWith("image/"));
+            if (files.length > 0) {
+                await processImageFiles(files);
+            }
+        }
+
+        async function handleLocalPhotosUpload(event) {
+            if (!state.isOwner) {
+                event.target.value = "";
+                return;
+            }
+            const files = Array.from(event.target.files || []).filter(f => !f.type || f.type.startsWith("image/"));
+            event.target.value = "";
+            if (!files.length) return;
+            await processImageFiles(files);
+        }
+
+        async function processImageFiles(files) {
+            showToast(isSupabaseActive() ? "Subiendo fotos a Supabase..." : "Guardando fotos en tu galería...");
+            let savedCount = 0;
+            let storageFailed = false;
+            const now = Date.now();
+
+            for (let i = 0; i < files.length; i++) {
+                try {
+                    const compressedDataUrl = await compressImageFile(files[i]);
+                    const photoId = "juu-foto-" + now + "-" + i;
+                    const newPhoto = {
+                        id: photoId,
+                        imagen: compressedDataUrl,
+                        storagePath: "",
+                        createdAt: now + (files.length - i),
+                        isFixed: false
+                    };
+
+                    if (isSupabaseActive()) {
+                        try {
+                            const filePath = `trabajos/${photoId}.jpg`;
+                            const blob = dataUrlToBlob(compressedDataUrl);
+                            const { error: uploadErr } = await supabaseClient.storage
+                                .from(SUPABASE_STORAGE_BUCKET)
+                                .upload(filePath, blob, { contentType: "image/jpeg", upsert: true });
+                            if (uploadErr) throw uploadErr;
+
+                            const { data: pubData } = supabaseClient.storage
+                                .from(SUPABASE_STORAGE_BUCKET)
+                                .getPublicUrl(filePath);
+
+                            const publicUrl = pubData?.publicUrl || "";
+                            const { error: dbErr } = await supabaseClient
+                                .from("gallery_photos")
+                                .insert({
+                                    id: photoId,
+                                    image_url: publicUrl,
+                                    storage_path: filePath
+                                });
+                            if (dbErr) throw dbErr;
+
+                            newPhoto.imagen = publicUrl;
+                            newPhoto.storagePath = filePath;
+                        } catch (sbErr) {
+                            console.error("Error subiendo foto a Supabase:", sbErr);
+                            storageFailed = true;
+                            continue;
+                        }
+                    } else {
+                        try {
+                            await dbPutPhoto({
+                                id: newPhoto.id,
+                                imagen: newPhoto.imagen,
+                                createdAt: newPhoto.createdAt
+                            });
+                        } catch (idbErr) {
+                            // Respaldo en localStorage si IndexedDB no está disponible
+                            try {
+                                const localUploaded = misTrabajos.filter(w => !w.isFixed);
+                                localStorage.setItem(STORAGE_GALLERY_KEY, JSON.stringify([newPhoto, ...localUploaded]));
+                            } catch (lsErr) {
+                                storageFailed = true;
+                                continue;
+                            }
+                        }
+                    }
+
+                    misTrabajos.unshift(newPhoto);
+                    savedCount++;
+                } catch (err) {
+                    console.error("Error procesando imagen:", err);
+                }
+            }
+
+            updateHeroFeaturedImage();
+            renderGallery();
+
+            if (storageFailed && savedCount === 0) {
+                showToast(isSupabaseActive() ? "Error al subir a Supabase. Verifica tu sesión y permisos." : "No se pudieron guardar las fotos en la memoria del navegador.");
+            } else if (storageFailed) {
+                showToast(`Se guardaron ${savedCount} fotos; algunas fallaron.`);
+            } else if (savedCount > 0) {
+                showToast(`${savedCount} foto${savedCount > 1 ? 's' : ''} guardada${savedCount > 1 ? 's' : ''} correctamente`);
+            } else {
+                showToast("No se pudo procesar ninguna imagen válida.");
+            }
+        }
+
+        async function deleteWorkPhoto(id) {
+            if (!state.isOwner) return;
+            const target = misTrabajos.find(item => item.id === id);
+
+            if (isSupabaseActive() && target && !target.isFixed) {
+                try {
+                    const { error: dbErr } = await supabaseClient
+                        .from("gallery_photos")
+                        .delete()
+                        .eq("id", id);
+                    if (dbErr) throw dbErr;
+
+                    if (target.storagePath) {
+                        await supabaseClient.storage
+                            .from(SUPABASE_STORAGE_BUCKET)
+                            .remove([target.storagePath]);
+                    }
+                } catch (err) {
+                    console.error("Error eliminando foto en Supabase:", err);
+                    showToast("No se pudo eliminar la foto en Supabase.");
+                    return;
+                }
+                misTrabajos = misTrabajos.filter(item => item.id !== id);
+            } else {
+                misTrabajos = misTrabajos.filter(item => item.id !== id);
+                try {
+                    await dbDeletePhoto(id);
+                    if (target && target.isFixed) {
+                        if (!hiddenFixedIds.includes(id)) {
+                            hiddenFixedIds.push(id);
+                            await dbSetMeta("hidden_fixed_ids", hiddenFixedIds);
+                        }
+                    }
+                } catch (err) {
+                    try {
+                        const localUploaded = misTrabajos.filter(w => !w.isFixed);
+                        localStorage.setItem(STORAGE_GALLERY_KEY, JSON.stringify(localUploaded));
+                    } catch (e) {}
+                }
+            }
+
+            updateHeroFeaturedImage();
+
+            if (state.selectedReferenceWork && state.selectedReferenceWork.id === id) {
+                clearReferenceWork();
+            }
+
+            renderGallery();
+            showToast("Foto eliminada de la galería");
+        }
+
+        function exportFixedHtml() {
+            if (!state.isOwner) return;
+            if (misTrabajos.length === 0 && misResenas.length === 0) {
+                showToast("Primero sube al menos una foto o agrega una reseña.");
+                return;
+            }
+
+            const fixedWorksPayload = misTrabajos.map(item => ({
+                id: item.id,
+                imagen: item.imagen
+            }));
+
+            const fixedReviewsPayload = misResenas.map(r => ({
+                id: r.id,
+                nombre: r.nombre,
+                servicio: r.servicio,
+                texto: r.texto,
+                estrellas: r.estrellas,
+                createdAt: r.createdAt || 0
+            }));
+
+            const serializedWorks = JSON.stringify(fixedWorksPayload, null, 12)
+                .replace(/<\/script/gi, "<\\/script");
+            const serializedReviews = JSON.stringify(fixedReviewsPayload, null, 12)
+                .replace(/<\/script/gi, "<\\/script");
+            const serializedPassHash = JSON.stringify(activeOwnerPassHash || "");
+
+            const worksRegex = /\/\*__TRABAJOS_FIJOS_START__\*\/[\s\S]*?\/\*__TRABAJOS_FIJOS_END__\*\//;
+            const reviewsRegex = /\/\*__RESENAS_FIJAS_START__\*\/[\s\S]*?\/\*__RESENAS_FIJAS_END__\*\//;
+            const passRegex = /\/\*__OWNER_PASS_START__\*\/[\s\S]*?\/\*__OWNER_PASS_END__\*\//;
+            if (!worksRegex.test(PRISTINE_HTML) || !reviewsRegex.test(PRISTINE_HTML)) {
+                showToast("No se pudo generar el archivo HTML.");
+                return;
+            }
+
+            let updatedHtml = PRISTINE_HTML
+                .replace(
+                    worksRegex,
+                    () => `/*__TRABAJOS_FIJOS_START__*/\n        const TRABAJOS_FIJOS = ${serializedWorks};\n        /*__TRABAJOS_FIJOS_END__*/`
+                )
+                .replace(
+                    reviewsRegex,
+                    () => `/*__RESENAS_FIJAS_START__*/\n        const RESENAS_FIJAS = ${serializedReviews};\n        /*__RESENAS_FIJAS_END__*/`
+                );
+
+            if (passRegex.test(updatedHtml)) {
+                updatedHtml = updatedHtml.replace(
+                    passRegex,
+                    () => `/*__OWNER_PASS_START__*/\n        const OWNER_CONFIGURED_PASS_HASH = ${serializedPassHash};\n        /*__OWNER_PASS_END__*/`
+                );
+            }
+
+            const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "juu_nails_estudio_de_manicura_nail_art.html";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast("HTML descargado con tus fotos, reseñas y configuración");
+        }
+
+        function openWorkModal(id) {
+            const work = misTrabajos.find(w => w.id === id);
+            if (!work) return;
+
+            state.activeModalWorkId = id;
+            document.getElementById("modal-work-img").src = work.imagen;
+            document.getElementById("work-modal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeWorkModal() {
+            document.getElementById("work-modal").classList.add("hidden");
+        }
+
+        function closeWorkModalOnBackdrop(e) {
+            if (e.target.id === "work-modal") closeWorkModal();
+        }
+
+        function selectWorkForBooking() {
+            if (state.activeModalWorkId) {
+                quickSelectWork(state.activeModalWorkId);
+                closeWorkModal();
+            }
+        }
+
+        function quickSelectWork(id) {
+            const work = misTrabajos.find(w => w.id === id);
+            if (!work) return;
+
+            state.selectedReferenceWork = work;
+            try {
+                localStorage.setItem(STORAGE_SELECTED_WORK_ID_KEY, work.id);
+            } catch (e) {}
+
+            document.getElementById("ref-box-img").src = work.imagen;
+            document.getElementById("selected-reference-box").classList.remove("hidden");
+
+            updateSelectionCounters();
+            showToast("Diseño seleccionado para tu turno");
+            document.getElementById("reservar").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function clearReferenceWork() {
+            state.selectedReferenceWork = null;
+            try {
+                localStorage.removeItem(STORAGE_SELECTED_WORK_ID_KEY);
+                localStorage.removeItem(STORAGE_SELECTED_WORK_KEY);
+            } catch (e) {}
+            document.getElementById("selected-reference-box").classList.add("hidden");
+            updateSelectionCounters();
+        }
+
+        // =========================================================================
+        // 6. FECHA Y HORARIOS SIEMPRE VISIBLES (10:30, 14:30, 16:30, 18:30, 20:30)
+        // =========================================================================
+        function initDateAndSlots() {
+            const dateInput = document.getElementById("booking-date");
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, "0");
+            const dd = String(today.getDate()).padStart(2, "0");
+            const formattedToday = `${yyyy}-${mm}-${dd}`;
+
+            dateInput.min = formattedToday;
+            dateInput.value = formattedToday;
+            state.date = formattedToday;
+
+            renderTimeSlots();
+        }
+
+        async function handleDateChange() {
+            const dateInput = document.getElementById("booking-date");
+            state.date = dateInput.value;
+            await loadReservedSlotsForDate(state.date);
+            renderTimeSlots();
+        }
+
+        async function loadReservedSlotsForDate(fecha) {
+            if (!fecha) {
+                reservedSlotsForSelectedDate = new Set();
+                return;
+            }
+            if (isSupabaseActive()) {
+                try {
+                    const { data, error } = await supabaseClient.rpc("get_reserved_slots", { p_fecha: fecha });
+                    if (error) throw error;
+                    reservedSlotsForSelectedDate = new Set((data || []).map(row => row.hora).filter(Boolean));
+                    return;
+                } catch (err) {
+                    console.warn("No se pudieron consultar horarios reservados en Supabase:", err);
+                }
+            }
+            reservedSlotsForSelectedDate = new Set(
+                misTurnos
+                    .filter(t => t.fecha === fecha && t.estado === "confirmado")
+                    .map(t => t.hora)
+            );
+        }
+
+        function isSlotConfirmedForSelectedDate(hora) {
+            if (reservedSlotsForSelectedDate.has(hora)) return true;
+            return misTurnos.some(
+                t => t.fecha === state.date && t.hora === hora && t.estado === "confirmado"
+            );
+        }
+
+        function renderTimeSlots() {
+            const container = document.getElementById("time-slots-container");
+            container.innerHTML = HORARIOS_DISPONIBLES.map(hora => {
+                const isConfirmed = isSlotConfirmedForSelectedDate(hora);
+                if (isConfirmed && state.time === hora) {
+                    state.time = "";
+                }
+                const isSelected = state.time === hora && !isConfirmed;
+
+                return `
+                    <button
+                        type="button"
+                        ${isConfirmed ? 'disabled title="Horario reservado"' : `onclick="selectTimeSlot('${hora}')"`}
+                        class="py-3 px-2 rounded-xl text-xs sm:text-sm font-medium border transition-all text-center ${
+                            isConfirmed
+                                ? 'bg-cream-100 text-charcoal-800/35 border-cream-200 cursor-not-allowed'
+                                : isSelected
+                                    ? 'bg-charcoal-900 text-cream-50 border-charcoal-900 shadow-sm'
+                                    : 'bg-cream-50/70 text-charcoal-900 border-cream-300 hover:border-blush-400 hover:bg-blush-50'
+                        }"
+                    >
+                        <span class="block leading-tight">${hora}</span>
+                        ${isConfirmed ? '<span class="block text-[10px] font-normal text-blush-500/75 mt-0.5">Reservado</span>' : ''}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectTimeSlot(hora) {
+            if (isSlotConfirmedForSelectedDate(hora)) return;
+            state.time = hora;
+            renderTimeSlots();
+        }
+
+        // =========================================================================
+        // 7. CONSTRUCCIÓN DE MENSAJE, REGISTRO DE TURNO, COPIA Y ENVÍO POR WHATSAPP
+        // =========================================================================
+        function buildBookingData() {
+            const errorBox = document.getElementById("booking-error");
+            const clientName = document.getElementById("client-name").value.trim();
+            const clientNotes = document.getElementById("client-notes").value.trim();
+
+            if (state.selectedServiceIds.length === 0) {
+                errorBox.textContent = "Por favor selecciona al menos un servicio (Soft Gel, Semipermanente, Kapping o Esculpidas).";
+                errorBox.classList.remove("hidden");
+                return null;
+            }
+            if (!state.date || !state.time) {
+                errorBox.textContent = "Por favor elige una fecha y un horario disponible.";
+                errorBox.classList.remove("hidden");
+                return null;
+            }
+            if (!clientName) {
+                errorBox.textContent = "Por favor ingresa tu nombre para agendar el turno.";
+                errorBox.classList.remove("hidden");
+                return null;
+            }
+
+            errorBox.classList.add("hidden");
+
+            const [y, m, d] = state.date.split("-");
+            const fechaFormateada = `${d}/${m}/${y}`;
+
+            const serviciosNombres = state.selectedServiceIds
+                .map(id => SERVICIOS.find(s => s.id === id)?.nombre)
+                .filter(Boolean);
+
+            let mensaje = `Hola *Juu Nails*! ✨ Quiero agendar un turno:\n\n`;
+            mensaje += `👤 *Nombre:* ${clientName}\n`;
+            mensaje += `💅 *Servicio:* ${serviciosNombres.join(", ")}\n`;
+            mensaje += `📅 *Fecha:* ${fechaFormateada}\n`;
+            mensaje += `⏰ *Horario:* ${state.time} hs\n`;
+
+            if (state.selectedReferenceWork) {
+                mensaje += `🖼️ *Diseño:* Seleccionado de la galería (te envío la foto por acá)\n`;
+            }
+            if (clientNotes) {
+                mensaje += `📝 *Notas:* ${clientNotes}\n`;
+            }
+
+            mensaje += `\n✅ Confirmo que el turno se reserva únicamente abonando la *seña de $5.000*. ¡Aguardo los datos para transferir!`;
+
+            return {
+                mensaje,
+                booking: {
+                    id: "turno-" + Date.now(),
+                    nombre: clientName,
+                    servicios: serviciosNombres,
+                    fecha: state.date,
+                    hora: state.time,
+                    notas: clientNotes,
+                    referenciaId: state.selectedReferenceWork?.id || "",
+                    referenciaImagen: state.selectedReferenceWork?.imagen || "",
+                    estado: "pendiente",
+                    createdAt: Date.now()
+                }
+            };
+        }
+
+        async function recordBookingRequest(booking) {
+            if (!booking) return;
+            const duplicate = misTurnos.find(t =>
+                t.nombre.toLowerCase() === booking.nombre.toLowerCase() &&
+                t.fecha === booking.fecha &&
+                t.hora === booking.hora &&
+                Math.abs(Date.now() - (t.createdAt || 0)) < 120000
+            );
+            if (duplicate) return;
+
+            if (isSupabaseActive()) {
+                try {
+                    const { error } = await supabaseClient
+                        .from("bookings")
+                        .insert({
+                            id: booking.id,
+                            nombre: booking.nombre,
+                            servicios: booking.servicios,
+                            fecha: booking.fecha,
+                            hora: booking.hora,
+                            notas: booking.notas || "",
+                            referencia_id: booking.referenciaId || "",
+                            referencia_imagen: booking.referenciaImagen || "",
+                            estado: "pendiente"
+                        });
+                    if (error) throw error;
+                } catch (err) {
+                    console.error("Error guardando solicitud de turno en Supabase:", err);
+                }
+            } else {
+                try {
+                    await dbPutBooking(booking);
+                } catch (err) {
+                    try {
+                        localStorage.setItem(STORAGE_BOOKINGS_KEY, JSON.stringify([booking, ...misTurnos]));
+                    } catch (e) {}
+                }
+            }
+
+            misTurnos.unshift(booking);
+            renderTimeSlots();
+            renderOwnerDashboard();
+        }
+
+        async function copyBookingSummary() {
+            const data = buildBookingData();
+            if (!data) return;
+
+            const tempTextarea = document.createElement("textarea");
+            tempTextarea.value = data.mensaje;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand("copy");
+                await recordBookingRequest(data.booking);
+                showToast("Resumen del turno copiado al portapapeles");
+                openPostBookingReview(true);
+            } catch (err) {
+                showToast("No se pudo copiar el texto");
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        async function sendWhatsAppBooking() {
+            const data = buildBookingData();
+            if (!data) return;
+
+            await recordBookingRequest(data.booking);
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(data.mensaje)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+            openPostBookingReview(true);
+        }
+
+        // =========================================================================
+        // 8. UTILIDADES UI
+        // =========================================================================
+        function toggleMobileMenu() {
+            document.getElementById("mobile-menu").classList.toggle("hidden");
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = msg;
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId)?.classList.add("hidden");
+        }
+
+        function closeModalOnBackdrop(event, modalId) {
+            if (event.target.id === modalId) closeModal(modalId);
+        }
+
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            input.type = input.type === "password" ? "text" : "password";
+        }
+
+        // =========================================================================
+        // 9. MODO DUEÑA (AUTENTICACIÓN, CAMBIO DE CLAVE Y AGENDA POR DÍA)
+        // =========================================================================
+        function hashPasswordSync(str) {
+            let h1 = 0xdeadbeef ^ 0;
+            let h2 = 0x41c6ce57 ^ 0;
+            for (let i = 0; i < str.length; i++) {
+                const ch = str.charCodeAt(i);
+                h1 = Math.imul(h1 ^ ch, 2654435761);
+                h2 = Math.imul(h2 ^ ch, 1597334677);
+            }
+            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+            return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+        }
+
+        async function loadOwnerAuth() {
+            if (isSupabaseActive()) {
+                try {
+                    const { data: sessionData } = await supabaseClient.auth.getSession();
+                    if (sessionData?.session?.user) {
+                        const { data: isOwnerFlag, error: rpcErr } = await supabaseClient.rpc("is_owner");
+                        state.isOwner = !rpcErr && Boolean(isOwnerFlag);
+                    } else {
+                        state.isOwner = false;
+                    }
+                } catch (err) {
+                    state.isOwner = false;
+                }
+                return;
+            }
+
+            let storedHash = "";
+            try {
+                storedHash = await dbGetMeta("owner_pass_hash", "");
+            } catch (err) {}
+
+            if (!storedHash) {
+                try {
+                    storedHash = localStorage.getItem(STORAGE_OWNER_PASS_KEY) || "";
+                } catch (e) {}
+            }
+
+            if (storedHash) {
+                activeOwnerPassHash = storedHash;
+            } else if (OWNER_CONFIGURED_PASS_HASH) {
+                activeOwnerPassHash = OWNER_CONFIGURED_PASS_HASH;
+            } else {
+                activeOwnerPassHash = hashPasswordSync("juu_nails");
+            }
+
+            try {
+                state.isOwner = sessionStorage.getItem(SESSION_OWNER_KEY) === "1";
+            } catch (e) {
+                state.isOwner = false;
+            }
+        }
+
+        function applyOwnerModeUI() {
+            const controls = document.getElementById("owner-gallery-controls");
+            const subClient = document.getElementById("gallery-subtitle-client");
+            const subOwner = document.getElementById("gallery-subtitle-owner");
+            const emptyUploadBtn = document.getElementById("empty-gallery-upload-btn");
+            const emptyTitle = document.getElementById("empty-gallery-title");
+            const emptyDesc = document.getElementById("empty-gallery-desc");
+            const dashboard = document.getElementById("owner-dashboard-section");
+            const footerLabel = document.getElementById("footer-owner-label");
+            const dbBadge = document.getElementById("owner-db-status-badge");
+
+            if (dbBadge) {
+                if (isSupabaseActive()) {
+                    dbBadge.textContent = "Conectado a Supabase (en la nube)";
+                    dbBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-medium";
+                } else {
+                    dbBadge.textContent = "Modo local (IndexedDB)";
+                    dbBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream-100 text-charcoal-800/75 text-[11px] font-medium";
+                }
+            }
+
+            if (state.isOwner) {
+                controls?.classList.remove("hidden");
+                controls?.classList.add("flex");
+                subClient?.classList.add("hidden");
+                subOwner?.classList.remove("hidden");
+                emptyUploadBtn?.classList.remove("hidden");
+                if (emptyTitle) emptyTitle.textContent = "Tu galería está lista para tus fotos";
+                if (emptyDesc) emptyDesc.textContent = "Carga o arrastra las fotos de tus trabajos desde tu dispositivo; se mostrarán limpias y quedarán guardadas automáticamente.";
+                dashboard?.classList.remove("hidden");
+                if (footerLabel) footerLabel.textContent = "Panel Dueña activo";
+            } else {
+                controls?.classList.add("hidden");
+                controls?.classList.remove("flex");
+                subClient?.classList.remove("hidden");
+                subOwner?.classList.add("hidden");
+                emptyUploadBtn?.classList.add("hidden");
+                if (emptyTitle) emptyTitle.textContent = "Próximamente nuevos diseños";
+                if (emptyDesc) emptyDesc.textContent = "Estamos preparando la galería con nuestros últimos trabajos. También puedes enviarnos tu diseño de inspiración por WhatsApp al agendar.";
+                dashboard?.classList.add("hidden");
+                if (footerLabel) footerLabel.textContent = "Acceso Dueña";
+            }
+
+            updateExportButtonVisibility();
+        }
+
+        function handleOwnerFooterClick() {
+            if (state.isOwner) {
+                document.getElementById("owner-dashboard-section")?.scrollIntoView({ behavior: "smooth" });
+            } else {
+                openOwnerLoginModal();
+            }
+        }
+
+        function openOwnerLoginModal() {
+            document.getElementById("owner-login-error")?.classList.add("hidden");
+            const userEl = document.getElementById("owner-login-user");
+            const passEl = document.getElementById("owner-login-pass");
+            if (passEl) passEl.value = "";
+            document.getElementById("owner-login-modal")?.classList.remove("hidden");
+            setTimeout(() => {
+                if (userEl && !userEl.value) userEl.focus();
+                else passEl?.focus();
+            }, 60);
+            lucide.createIcons();
+        }
+
+        async function handleOwnerLogin(event) {
+            event.preventDefault();
+            const userInput = document.getElementById("owner-login-user").value.trim().toLowerCase();
+            const passInput = document.getElementById("owner-login-pass").value;
+            const errorBox = document.getElementById("owner-login-error");
+
+            if (isSupabaseActive()) {
+                const emailToUse = userInput.includes("@")
+                    ? userInput
+                    : (userInput === OWNER_USERNAME ? SUPABASE_OWNER_EMAIL : "");
+
+                if (!emailToUse) {
+                    errorBox.textContent = "Usuario incorrecto.";
+                    errorBox.classList.remove("hidden");
+                    return;
+                }
+
+                try {
+                    const { error: signInErr } = await supabaseClient.auth.signInWithPassword({
+                        email: emailToUse,
+                        password: passInput
+                    });
+                    if (signInErr) throw signInErr;
+
+                    const { data: isOwnerFlag, error: rpcErr } = await supabaseClient.rpc("is_owner");
+                    if (rpcErr || !isOwnerFlag) {
+                        await supabaseClient.auth.signOut();
+                        errorBox.textContent = "Esta cuenta no tiene permisos de dueña en Supabase.";
+                        errorBox.classList.remove("hidden");
+                        return;
+                    }
+
+                    errorBox.classList.add("hidden");
+                    state.isOwner = true;
+                    await loadPersistedBookings();
+                    await loadReservedSlotsForDate(state.date);
+                    closeModal("owner-login-modal");
+                    applyOwnerModeUI();
+                    renderGallery();
+                    renderReviewsIfReady();
+                    renderTimeSlots();
+                    renderOwnerDashboard();
+                    showToast("¡Bienvenida Juana! Conectada a Supabase");
+                    document.getElementById("owner-dashboard-section")?.scrollIntoView({ behavior: "smooth" });
+                } catch (err) {
+                    errorBox.textContent = "Usuario o contraseña incorrectos en Supabase.";
+                    errorBox.classList.remove("hidden");
+                }
+                return;
+            }
+
+            if (userInput !== OWNER_USERNAME || hashPasswordSync(passInput) !== activeOwnerPassHash) {
+                errorBox.textContent = "Usuario o contraseña incorrectos.";
+                errorBox.classList.remove("hidden");
+                return;
+            }
+
+            errorBox.classList.add("hidden");
+            state.isOwner = true;
+            try {
+                sessionStorage.setItem(SESSION_OWNER_KEY, "1");
+            } catch (e) {}
+
+            closeModal("owner-login-modal");
+            applyOwnerModeUI();
+            renderGallery();
+            renderReviewsIfReady();
+            renderOwnerDashboard();
+            showToast("¡Bienvenida Juana! Modo Dueña activado");
+            document.getElementById("owner-dashboard-section")?.scrollIntoView({ behavior: "smooth" });
+        }
+
+        async function logoutOwner() {
+            if (isSupabaseActive()) {
+                try {
+                    await supabaseClient.auth.signOut();
+                } catch (e) {}
+                misTurnos = [];
+            } else {
+                try {
+                    sessionStorage.removeItem(SESSION_OWNER_KEY);
+                } catch (e) {}
+            }
+
+            state.isOwner = false;
+            applyOwnerModeUI();
+            renderGallery();
+            renderReviewsIfReady();
+            await loadReservedSlotsForDate(state.date);
+            renderTimeSlots();
+            showToast("Sesión de dueña cerrada");
+        }
+
+        function openChangePasswordModal() {
+            if (!state.isOwner) return;
+            document.getElementById("cp-current").value = "";
+            document.getElementById("cp-new").value = "";
+            document.getElementById("cp-confirm").value = "";
+            document.getElementById("cp-error")?.classList.add("hidden");
+            document.getElementById("change-password-modal")?.classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        async function handleChangePassword(event) {
+            event.preventDefault();
+            const currentPass = document.getElementById("cp-current").value;
+            const newPass = document.getElementById("cp-new").value;
+            const confirmPass = document.getElementById("cp-confirm").value;
+            const errorBox = document.getElementById("cp-error");
+
+            if (isSupabaseActive()) {
+                if (newPass.length < 6) {
+                    errorBox.textContent = "En Supabase la nueva contraseña debe tener al menos 6 caracteres.";
+                    errorBox.classList.remove("hidden");
+                    return;
+                }
+                if (newPass !== confirmPass) {
+                    errorBox.textContent = "Las contraseñas nuevas no coinciden.";
+                    errorBox.classList.remove("hidden");
+                    return;
+                }
+                try {
+                    const { data: userData } = await supabaseClient.auth.getUser();
+                    const email = userData?.user?.email || SUPABASE_OWNER_EMAIL;
+                    const { error: verifyErr } = await supabaseClient.auth.signInWithPassword({
+                        email,
+                        password: currentPass
+                    });
+                    if (verifyErr) {
+                        errorBox.textContent = "La contraseña actual no es correcta.";
+                        errorBox.classList.remove("hidden");
+                        return;
+                    }
+                    const { error: updateErr } = await supabaseClient.auth.updateUser({ password: newPass });
+                    if (updateErr) throw updateErr;
+
+                    errorBox.classList.add("hidden");
+                    closeModal("change-password-modal");
+                    showToast("Contraseña actualizada en Supabase");
+                } catch (err) {
+                    errorBox.textContent = err?.message || "No se pudo actualizar la contraseña.";
+                    errorBox.classList.remove("hidden");
+                }
+                return;
+            }
+
+            if (hashPasswordSync(currentPass) !== activeOwnerPassHash) {
+                errorBox.textContent = "La contraseña actual no es correcta.";
+                errorBox.classList.remove("hidden");
+                return;
+            }
+            if (newPass.length < 4) {
+                errorBox.textContent = "La nueva contraseña debe tener al menos 4 caracteres.";
+                errorBox.classList.remove("hidden");
+                return;
+            }
+            if (newPass !== confirmPass) {
+                errorBox.textContent = "Las contraseñas nuevas no coinciden.";
+                errorBox.classList.remove("hidden");
+                return;
+            }
+
+            const newHash = hashPasswordSync(newPass);
+            activeOwnerPassHash = newHash;
+
+            try {
+                await dbSetMeta("owner_pass_hash", newHash);
+            } catch (err) {}
+            try {
+                localStorage.setItem(STORAGE_OWNER_PASS_KEY, newHash);
+            } catch (e) {}
+
+            errorBox.classList.add("hidden");
+            closeModal("change-password-modal");
+            showToast("Contraseña actualizada correctamente");
+        }
+
+        // --- Persistencia de Turnos (Supabase / IndexedDB + Fallback localStorage) ---
+        async function dbGetAllBookings() {
+            const db = await openGalleryDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE_BOOKINGS, "readonly");
+                const req = tx.objectStore(IDB_STORE_BOOKINGS).getAll();
+                req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function dbPutBooking(booking) {
+            const db = await openGalleryDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE_BOOKINGS, "readwrite");
+                tx.objectStore(IDB_STORE_BOOKINGS).put(booking);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function dbDeleteBooking(id) {
+            const db = await openGalleryDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE_BOOKINGS, "readwrite");
+                tx.objectStore(IDB_STORE_BOOKINGS).delete(id);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function loadPersistedBookings() {
+            if (isSupabaseActive()) {
+                if (!state.isOwner) {
+                    misTurnos = [];
+                    return;
+                }
+                try {
+                    const { data, error } = await supabaseClient
+                        .from("bookings")
+                        .select("*")
+                        .order("fecha", { ascending: true })
+                        .order("hora", { ascending: true });
+                    if (error) throw error;
+                    misTurnos = (data || []).map(row => ({
+                        id: row.id,
+                        nombre: row.nombre,
+                        servicios: Array.isArray(row.servicios) ? row.servicios : [],
+                        fecha: row.fecha,
+                        hora: row.hora,
+                        notas: row.notas || "",
+                        referenciaId: row.referencia_id || "",
+                        referenciaImagen: row.referencia_imagen || "",
+                        estado: row.estado || "pendiente",
+                        createdAt: row.created_at ? new Date(row.created_at).getTime() : 0
+                    }));
+                } catch (err) {
+                    console.warn("Error cargando turnos desde Supabase:", err);
+                    misTurnos = [];
+                }
+                return;
+            }
+
+            try {
+                misTurnos = await dbGetAllBookings();
+            } catch (err) {
+                try {
+                    const fallback = localStorage.getItem(STORAGE_BOOKINGS_KEY);
+                    if (fallback) {
+                        const parsed = JSON.parse(fallback);
+                        if (Array.isArray(parsed)) misTurnos = parsed;
+                    }
+                } catch (e) {
+                    misTurnos = [];
+                }
+            }
+        }
+
+        function getTodayIso() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, "0");
+            const dd = String(today.getDate()).padStart(2, "0");
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function formatSpanishDayLabel(isoDate) {
+            if (!isoDate) return "";
+            const [y, m, d] = isoDate.split("-").map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const dias = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+            const diaNombre = dias[dateObj.getDay()] || "";
+            return `${diaNombre} ${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
+        }
+
+        function setOwnerStatusFilter(status) {
+            state.ownerStatusFilter = status;
+            renderOwnerDashboard();
+        }
+
+        function setOwnerDateFilter(dateStr) {
+            state.ownerDateFilter = dateStr || "";
+            const input = document.getElementById("owner-filter-date");
+            if (input && input.value !== state.ownerDateFilter) {
+                input.value = state.ownerDateFilter;
+            }
+            renderOwnerDashboard();
+        }
+
+        function filterOwnerToday() {
+            setOwnerDateFilter(getTodayIso());
+        }
+
+        async function toggleBookingStatus(id) {
+            if (!state.isOwner) return;
+            const target = misTurnos.find(t => t.id === id);
+            if (!target) return;
+
+            const newStatus = target.estado === "confirmado" ? "pendiente" : "confirmado";
+
+            if (isSupabaseActive()) {
+                try {
+                    const { error } = await supabaseClient
+                        .from("bookings")
+                        .update({ estado: newStatus })
+                        .eq("id", id);
+                    if (error) throw error;
+                } catch (err) {
+                    console.error("Error actualizando estado en Supabase:", err);
+                    showToast("No se pudo actualizar el turno en Supabase.");
+                    return;
+                }
+                target.estado = newStatus;
+                await loadReservedSlotsForDate(state.date);
+            } else {
+                target.estado = newStatus;
+                try {
+                    await dbPutBooking(target);
+                } catch (err) {
+                    try {
+                        localStorage.setItem(STORAGE_BOOKINGS_KEY, JSON.stringify(misTurnos));
+                    } catch (e) {}
+                }
+            }
+
+            renderTimeSlots();
+            renderOwnerDashboard();
+            showToast(target.estado === "confirmado" ? "Turno marcado como Reservado" : "Turno pasado a Pendiente de seña");
+        }
+
+        async function deleteBooking(id) {
+            if (!state.isOwner) return;
+
+            if (isSupabaseActive()) {
+                try {
+                    const { error } = await supabaseClient
+                        .from("bookings")
+                        .delete()
+                        .eq("id", id);
+                    if (error) throw error;
+                } catch (err) {
+                    console.error("Error eliminando turno en Supabase:", err);
+                    showToast("No se pudo eliminar el turno en Supabase.");
+                    return;
+                }
+                misTurnos = misTurnos.filter(t => t.id !== id);
+                await loadReservedSlotsForDate(state.date);
+            } else {
+                misTurnos = misTurnos.filter(t => t.id !== id);
+                try {
+                    await dbDeleteBooking(id);
+                } catch (err) {
+                    try {
+                        localStorage.setItem(STORAGE_BOOKINGS_KEY, JSON.stringify(misTurnos));
+                    } catch (e) {}
+                }
+            }
+
+            renderTimeSlots();
+            renderOwnerDashboard();
+            showToast("Turno eliminado de la agenda");
+        }
+
+        function openManualBookingModal() {
+            if (!state.isOwner) return;
+            document.getElementById("mb-name").value = "";
+            document.getElementById("mb-date").value = state.ownerDateFilter || getTodayIso();
+            document.getElementById("mb-notes").value = "";
+            document.getElementById("mb-status").value = "confirmado";
+            document.getElementById("mb-error")?.classList.add("hidden");
+            document.getElementById("manual-booking-modal")?.classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        async function handleManualBookingSubmit(event) {
+            event.preventDefault();
+            if (!state.isOwner) return;
+
+            const nombre = document.getElementById("mb-name").value.trim();
+            const servicio = document.getElementById("mb-service").value;
+            const fecha = document.getElementById("mb-date").value;
+            const hora = document.getElementById("mb-time").value;
+            const estado = document.getElementById("mb-status").value;
+            const notas = document.getElementById("mb-notes").value.trim();
+            const errorBox = document.getElementById("mb-error");
+
+            if (!nombre || !fecha || !hora) {
+                errorBox.textContent = "Completa nombre, fecha y horario.";
+                errorBox.classList.remove("hidden");
+                return;
+            }
+
+            const newBooking = {
+                id: "turno-manual-" + Date.now(),
+                nombre,
+                servicios: [servicio],
+                fecha,
+                hora,
+                notas,
+                referenciaId: "",
+                referenciaImagen: "",
+                estado,
+                createdAt: Date.now()
+            };
+
+            if (isSupabaseActive()) {
+                try {
+                    const { error } = await supabaseClient
+                        .from("bookings")
+                        .insert({
+                            id: newBooking.id,
+                            nombre: newBooking.nombre,
+                            servicios: newBooking.servicios,
+                            fecha: newBooking.fecha,
+                            hora: newBooking.hora,
+                            notas: newBooking.notas,
+                            referencia_id: "",
+                            referencia_imagen: "",
+                            estado: newBooking.estado
+                        });
+                    if (error) throw error;
+                    await loadReservedSlotsForDate(state.date);
+                } catch (err) {
+                    errorBox.textContent = "Error al guardar el turno en Supabase.";
+                    errorBox.classList.remove("hidden");
+                    return;
+                }
+            } else {
+                try {
+                    await dbPutBooking(newBooking);
+                } catch (err) {
+                    try {
+                        localStorage.setItem(STORAGE_BOOKINGS_KEY, JSON.stringify([newBooking, ...misTurnos]));
+                    } catch (e) {}
+                }
+            }
+
+            misTurnos.unshift(newBooking);
+            errorBox.classList.add("hidden");
+            closeModal("manual-booking-modal");
+            renderTimeSlots();
+            renderOwnerDashboard();
+            showToast("Turno guardado en la agenda");
+        }
+
+        function renderOwnerDashboard() {
+            if (!state.isOwner) return;
+
+            const todayIso = getTodayIso();
+            const todayCount = misTurnos.filter(t => t.fecha === todayIso).length;
+            const pendingCount = misTurnos.filter(t => t.estado !== "confirmado").length;
+            const confirmedCount = misTurnos.filter(t => t.estado === "confirmado").length;
+
+            document.getElementById("stat-today").textContent = todayCount;
+            document.getElementById("stat-pending").textContent = pendingCount;
+            document.getElementById("stat-confirmed").textContent = confirmedCount;
+            document.getElementById("stat-total").textContent = misTurnos.length;
+
+            // Actualizar estilos de botones de filtro
+            const filterMap = {
+                all: document.getElementById("filter-status-all"),
+                pendiente: document.getElementById("filter-status-pendiente"),
+                confirmado: document.getElementById("filter-status-confirmado")
+            };
+            Object.entries(filterMap).forEach(([key, btn]) => {
+                if (!btn) return;
+                if (state.ownerStatusFilter === key) {
+                    btn.className = "px-4 py-2 rounded-full text-xs font-medium bg-charcoal-900 text-cream-50 transition-colors";
+                } else {
+                    btn.className = "px-4 py-2 rounded-full text-xs font-medium bg-cream-100 text-charcoal-800 hover:bg-cream-200 transition-colors";
+                }
+            });
+
+            // Filtrar por estado y día
+            const filtered = misTurnos.filter(t => {
+                const matchesStatus =
+                    state.ownerStatusFilter === "all" ||
+                    (state.ownerStatusFilter === "confirmado" ? t.estado === "confirmado" : t.estado !== "confirmado");
+                const matchesDate = !state.ownerDateFilter || t.fecha === state.ownerDateFilter;
+                return matchesStatus && matchesDate;
+            });
+
+            const container = document.getElementById("owner-bookings-list");
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-cream-200 p-10 text-center shadow-soft">
+                        <div class="w-12 h-12 rounded-full bg-cream-100 text-champagne-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="calendar" class="w-5 h-5"></i>
+                        </div>
+                        <p class="font-serif text-2xl text-charcoal-900">No hay turnos en esta vista</p>
+                        <p class="text-xs text-charcoal-800/60 mt-1">Los turnos solicitados desde la web o cargados manualmente aparecerán agrupados aquí por día.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            // Agrupar por día (YYYY-MM-DD)
+            const groupedByDay = {};
+            filtered.forEach(t => {
+                const dayKey = t.fecha || "Sin fecha";
+                if (!groupedByDay[dayKey]) groupedByDay[dayKey] = [];
+                groupedByDay[dayKey].push(t);
+            });
+
+            const sortedDays = Object.keys(groupedByDay).sort((a, b) => a.localeCompare(b));
+
+            container.innerHTML = sortedDays.map(day => {
+                const dayBookings = groupedByDay[day].sort((a, b) => (a.hora || "").localeCompare(b.hora || ""));
+                const isToday = day === todayIso;
+                const reservedInDay = dayBookings.filter(b => b.estado === "confirmado").length;
+                const pendingInDay = dayBookings.length - reservedInDay;
+
+                const rowsHtml = dayBookings.map(b => {
+                    const isConfirmed = b.estado === "confirmado";
+                    const serviciosText = Array.isArray(b.servicios) ? b.servicios.join(", ") : (b.servicios || "");
+                    return `
+                        <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-t border-cream-100 hover:bg-cream-50/50 transition-colors">
+                            <div class="flex items-start gap-3.5 min-w-0">
+                                <div class="px-3 py-2 rounded-2xl ${isConfirmed ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'} text-center shrink-0 min-w-[74px]">
+                                    <span class="text-sm font-semibold block leading-none">${escapeHtml(b.hora || "--:--")}</span>
+                                    <span class="text-[10px] uppercase tracking-wider opacity-75 block mt-1">hs</span>
+                                </div>
+
+                                ${b.referenciaImagen ? `<img src="${escapeHtml(b.referenciaImagen)}" alt="Referencia" class="w-12 h-12 rounded-xl object-cover border border-cream-200 shrink-0">` : ''}
+
+                                <div class="min-w-0 space-y-1">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h4 class="text-sm sm:text-base font-semibold text-charcoal-900">${escapeHtml(b.nombre)}</h4>
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium ${isConfirmed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                            ${isConfirmed ? 'Reservado (Seña ok)' : 'Por confirmar (Seña)'}
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-blush-500 font-medium">${escapeHtml(serviciosText)}</p>
+                                    ${b.notas ? `<p class="text-xs text-charcoal-800/70">Notas: ${escapeHtml(b.notas)}</p>` : ''}
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button
+                                    type="button"
+                                    onclick="toggleBookingStatus('${escapeHtml(b.id)}')"
+                                    class="px-4 py-2 rounded-full text-xs font-medium transition-colors ${
+                                        isConfirmed
+                                            ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200'
+                                            : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+                                    }"
+                                >
+                                    ${isConfirmed ? 'Pasar a pendiente' : 'Confirmar reserva'}
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="deleteBooking('${escapeHtml(b.id)}')"
+                                    title="Eliminar turno"
+                                    aria-label="Eliminar turno"
+                                    class="p-2 rounded-full bg-cream-100 hover:bg-red-600 text-charcoal-800/60 hover:text-white transition-colors"
+                                >
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                return `
+                    <div class="bg-white rounded-3xl border ${isToday ? 'border-blush-300 ring-1 ring-blush-200/70' : 'border-cream-200'} shadow-soft overflow-hidden fade-in">
+                        <div class="px-5 py-4 bg-cream-50/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <i data-lucide="calendar-days" class="w-4 h-4 text-blush-500"></i>
+                                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal-900">${escapeHtml(formatSpanishDayLabel(day))}</h3>
+                                ${isToday ? '<span class="px-2.5 py-0.5 rounded-full bg-blush-500 text-white text-[10px] font-semibold uppercase tracking-wider">Hoy</span>' : ''}
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-medium">${reservedInDay} reservado${reservedInDay === 1 ? '' : 's'}</span>
+                                <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 font-medium">${pendingInDay} por confirmar</span>
+                            </div>
+                        </div>
+                        <div>
+                            ${rowsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
