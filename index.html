@@ -2077,32 +2077,36 @@
 
         function renderTimeSlots() {
     const container = document.getElementById("time-slots-container");
-    container.innerHTML = HORARIOS_DISPONIBLES.map(hora => {
-        if (isSlotBlocked(state.date, hora)) return "";
-        const isConfirmed = isSlotConfirmedForSelectedDate(hora);
-                if (isConfirmed && state.time === hora) {
-                    state.time = "";
-                }
-                const isSelected = state.time === hora && !isConfirmed;
+    if (!container) return;
 
-                return `
-                    <button
-                        type="button"
-                        ${isConfirmed ? 'disabled title="Horario reservado"' : `onclick="selectTimeSlot('${hora}')"`}
-                        class="py-3 px-2 rounded-xl text-xs sm:text-sm font-medium border transition-all text-center ${
-                            isConfirmed
-                                ? 'bg-cream-100 text-charcoal-800/35 border-cream-200 cursor-not-allowed'
-                                : isSelected
-                                    ? 'bg-charcoal-900 text-cream-50 border-charcoal-900 shadow-sm'
-                                    : 'bg-cream-50/70 text-charcoal-900 border-cream-300 hover:border-blush-400 hover:bg-blush-50'
-                        }"
-                    >
-                        <span class="block leading-tight">${hora}</span>
-                        ${isConfirmed ? '<span class="block text-[10px] font-normal text-blush-500/75 mt-0.5">Reservado</span>' : ''}
-                    </button>
-                `;
-            }).join("");
+    const horarios = ["10:30", "14:30", "16:30", "18:30", "20:30"];
+
+    container.innerHTML = horarios.map(hora => {
+        if (Array.isArray(blockedSlots) && blockedSlots.some(b => b.fecha === state.date && (!b.hora || b.hora === "" || b.hora === hora))) {
+            return "";
         }
+        const isConfirmed = typeof isSlotConfirmedForSelectedDate === "function" && isSlotConfirmedForSelectedDate(hora);
+        if (isConfirmed && state.time === hora) {
+            state.time = "";
+        }
+        const isSelected = state.time === hora && !isConfirmed;
+
+        return `
+            <button
+                type="button"
+                ${isConfirmed ? 'disabled title="Horario reservado"' : `onclick="selectTime('${hora}')"`}
+                class="py-3 px-2 rounded-xl text-xs sm:text-sm font-medium border transition-all ${
+                    isConfirmed
+                        ? 'bg-cream-100 text-charcoal-800/35 border-cream-200 cursor-not-allowed line-through'
+                        : isSelected
+                            ? 'bg-charcoal-900 text-cream-50 border-charcoal-900 shadow-sm'
+                            : 'bg-white text-charcoal-900 border-cream-300 hover:border-blush-500'
+                }">
+                ${hora}
+            </button>
+        `;
+    }).join("");
+}
 
         function selectTimeSlot(hora) {
             if (isSlotConfirmedForSelectedDate(hora)) return;
