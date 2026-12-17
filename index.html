@@ -2074,7 +2074,8 @@
                 t => t.fecha === state.date && t.hora === hora && t.estado === "confirmado"
             );
         }
-
+window.blockedSlots = window.blockedSlots || [];
+var blockedSlots = window.blockedSlots;
         function renderTimeSlots() {
     const container = document.getElementById("time-slots-container");
     if (!container) return;
